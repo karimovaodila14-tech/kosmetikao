@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEAUTY STORE — Go‘zallik o‘zingdan boshlanadi!</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN for rapid layout & responsive utility support -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FDF7F9',
+              100: '#F8E8EC',
+              200: '#F0D0D8',
+              300: '#E8B4C4',
+              400: '#D68FA6',
+            },
+            beige: {
+              50: '#FAF7F2',
+              100: '#F4EDE4',
+              200: '#E8DDD0',
+            },
+            gold: {
+              300: '#E2C27D',
+              400: '#D4AF37',
+              500: '#C59B4E',
+              600: '#A47D35',
+            },
+            lilac: {
+              100: '#EFEBF9',
+              200: '#DCD4F0',
+              400: '#A994D6',
+              500: '#8A74B8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- =========================================================================
+       SEPARATE STYLESHEET ARCHITECTURE (style.css)
+       Luxury editorial design tokens, light/dark themes, smooth transitions,
+       glassmorphism, carousel/slider motion, and responsive layout helpers.
+       ========================================================================= -->
+  <style id="style.css">
+    :root {
+      --bg-primary: #fffdfb;
+      --bg-secondary: #f4ede4;
+      --bg-blush: #f8e8ec;
+      --bg-lilac: #dcd4f0;
+      --surface-card: rgba(255, 255, 255, 0.92);
+      --surface-elevated: #ffffff;
+      --text-primary: #1f191c;
+      --text-secondary: #5c5258;
+      --text-muted: #867b82;
+      --accent-gold: #c59b4e;
+      --accent-gold-bright: #d4af37;
+      --accent-blush: #e8b4c4;
+      --accent-lilac: #8a74b8;
+      --border-soft: rgba(197, 155, 78, 0.22);
+      --border-subtle: rgba(31, 25, 28, 0.08);
+      --shadow-soft: 0 12px 36px -10px rgba(66, 38, 49, 0.09);
+      --shadow-luxury: 0 22px 50px -12px rgba(197, 155, 78, 0.22);
+      --glass-bg: rgba(255, 253, 251, 0.82);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #120f12;
+      --bg-secondary: #1b161b;
+      --bg-blush: #291c22;
+      --bg-lilac: #211c2e;
+      --surface-card: rgba(28, 23, 29, 0.9);
+      --surface-elevated: #221c23;
+      --text-primary: #f8f3f5;
+      --text-secondary: #cfc3c9;
+      --text-muted: #9a8d94;
+      --accent-gold: #d4af37;
+      --accent-gold-bright: #e5c459;
+      --accent-blush: #b8788e;
+      --accent-lilac: #9d87ce;
+      --border-soft: rgba(212, 175, 55, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --shadow-soft: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
+      --shadow-luxury: 0 24px 55px -12px rgba(212, 175, 55, 0.16);
+      --glass-bg: rgba(18, 15, 18, 0.84);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Initial Luxury Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, var(--bg-blush), var(--bg-primary) 70%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      border-top-color: var(--accent-gold);
+      border-right-color: var(--accent-blush);
+      border-bottom-color: var(--accent-lilac);
+      animation: spinLuxury 1.2s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+
+    @keyframes spinLuxury {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Glassmorphic Header & Surfaces */
+    .glass-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .luxury-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      border-radius: 1.5rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-luxury);
+      border-color: var(--border-soft);
+    }
+
+    .luxury-card .product-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .luxury-card:hover .product-img {
+      transform: scale(1.07);
+    }
+
+    /* Gold Shimmer Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #c59b4e 0%, #dfc078 50%, #b88b3d 100%);
+      color: #19120b;
+      box-shadow: 0 10px 24px -6px rgba(197, 155, 78, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(197, 155, 78, 0.6);
+      filter: brightness(1.04);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-luxury {
+      border: 1.5px solid var(--accent-gold);
+      color: var(--text-primary);
+      background: transparent;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-luxury:hover {
+      background: rgba(197, 155, 78, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Hide scrollbar on horizontal category pills & carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hero Slider Fade Transition */
+    .hero-slide {
+      transition: opacity 0.75s ease, transform 0.9s ease;
+    }
+
+    /* Modal & Drawer Backdrop */
+    .modal-backdrop {
+      background: rgba(15, 10, 14, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Custom subtle gold divider */
+    .gold-divider {
+      height: 2px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-lilac), transparent);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-blush-200 selection:text-stone-900">
+  <!-- =========================================================================
+       HTML STRUCTURE ARCHITECTURE (index.html)
+       ========================================================================= -->
+
+  <!-- Loading Animation Screen -->
+  <div id="preloader" aria-label="Loading BEAUTY STORE">
+    <div class="relative flex items-center justify-center mb-5">
+      <div class="loader-ring"></div>
+      <span class="font-editorial text-xl font-bold tracking-widest text-[var(--accent-gold)]">BS</span>
+    </div>
+    <p class="font-editorial text-2xl tracking-[0.22em] uppercase font-semibold">BEAUTY STORE</p>
+    <p id="preloaderSub" class="mt-1.5 text-xs tracking-widest uppercase text-[var(--text-muted)]">
+      Go‘zallik o‘zingdan boshlanadi!
+    </p>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-[#F4EDE4] via-[#F8E8EC] to-[#DCD4F0] dark:from-[#1d161b] dark:via-[#261920] dark:to-[#1e192b] border-b border-[var(--border-soft)] py-2 px-4 text-center text-xs font-medium">
+    <span id="announcementText" class="text-[var(--text-primary)]">
+      ✨ Toshkent bo‘ylab tezkor yetkazib berish • Yangi bahorgi kolleksiyaga 25% gacha chegirma!
+    </span>
+  </div>
+
+  <!-- Sticky Responsive Navbar -->
+  <header id="navbar" class="glass-header sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-3">
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)] transition"
+          aria-label="Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- BEAUTY STORE Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#C59B4E] via-[#E8B4C4] to-[#8A74B8] p-[2px] shadow-sm group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-[var(--surface-elevated)] flex items-center justify-center">
+              <svg class="w-5 h-5 text-[var(--accent-gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              </svg>
+            </div>
+          </div>
+          <div class="leading-none">
+            <span class="font-editorial text-lg sm:text-xl font-bold tracking-[0.14em] block">BEAUTY STORE</span>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-[var(--accent-gold)] font-semibold">ATELIER COSMÉTIQUE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium">
+          <a href="#home" data-i18n="nav_home" class="hover:text-[var(--accent-gold)] transition-colors py-1">Bosh sahifa</a>
+          <a href="#products-section" data-i18n="nav_products" class="hover:text-[var(--accent-gold)] transition-colors py-1">Mahsulotlar</a>
+          <a href="#categories-band" data-i18n="nav_categories" class="hover:text-[var(--accent-gold)] transition-colors py-1">Kategoriyalar</a>
+          <a href="#products-section" onclick="quickFilterTrigger('sale')" data-i18n="nav_discounts" class="hover:text-[var(--accent-gold)] transition-colors py-1">Chegirmalar</a>
+          <a href="#about-section" data-i18n="nav_about" class="hover:text-[var(--accent-gold)] transition-colors py-1">Biz haqimizda</a>
+          <a href="#contact-section" data-i18n="nav_contact" class="hover:text-[var(--accent-gold)] transition-colors py-1">Aloqa</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Language Selector -->
+          <div class="hidden sm:flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-0.5 text-xs font-semibold">
+            <button data-lang="uz" class="lang-btn px-2.5 py-1 rounded-full transition">UZ</button>
+            <button data-lang="ru" class="lang-btn px-2.5 py-1 rounded-full transition">RU</button>
+            <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-full transition">EN</button>
+          </div>
+
+          <!-- Theme Toggle (Light / Dark) -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="p-2.5 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)] transition"
+            title="Dark / Light Mode"
+            aria-label="Toggle theme"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 text-[var(--text-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Search Button -->
+          <button
+            id="searchToggleBtn"
+            type="button"
+            class="p-2.5 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)] transition"
+            aria-label="Search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button
+            id="wishlistDrawerBtn"
+            type="button"
+            class="relative p-2.5 rounded-full border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)] transition"
+            aria-label="Wishlist"
+          >
+            <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span id="wishlistCountBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            id="cartDrawerBtn"
+            type="button"
+            class="relative p-2.5 rounded-full bg-[var(--bg-blush)] border border-[var(--border-soft)] hover:brightness-95 transition"
+            aria-label="Cart"
+          >
+            <svg class="w-4 h-4 text-[var(--text-primary)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span id="cartCountBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent-gold)] text-stone-950 text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Register / Login Button -->
+          <button
+            id="authModalBtn"
+            type="button"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold btn-gold"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="authBtnLabel" data-i18n="auth_btn">Ro‘yxatdan o‘tish / Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarContainer" class="hidden pb-4 pt-1 border-t border-[var(--border-subtle)]">
+        <div class="relative max-w-2xl mx-auto flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-[var(--text-muted)] absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              class="w-full pl-11 pr-10 py-2.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-soft)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+              placeholder="Mahsulot nomini kiriting (masalan: Serum, Lab bo‘yog‘i, Parfyum)..."
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            >
+              ✕
+            </button>
+          </div>
+          <button
+            id="closeSearchBarBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-full text-xs font-semibold border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)]"
+          >
+            ESC
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-5 space-y-4">
+      <div class="flex flex-col space-y-2.5 text-sm font-medium">
+        <a href="#home" data-i18n="nav_home" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Bosh sahifa</a>
+        <a href="#products-section" data-i18n="nav_products" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Mahsulotlar</a>
+        <a href="#categories-band" data-i18n="nav_categories" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Kategoriyalar</a>
+        <a href="#products-section" onclick="quickFilterTrigger('sale')" data-i18n="nav_discounts" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Chegirmalar</a>
+        <a href="#about-section" data-i18n="nav_about" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Biz haqimizda</a>
+        <a href="#contact-section" data-i18n="nav_contact" class="mobile-nav-link py-2 px-3 rounded-xl hover:bg-[var(--bg-secondary)]">Aloqa</a>
+      </div>
+      <div class="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-0.5 text-xs font-semibold">
+          <button data-lang="uz" class="lang-btn px-3 py-1.5 rounded-full">UZ</button>
+          <button data-lang="ru" class="lang-btn px-3 py-1.5 rounded-full">RU</button>
+          <button data-lang="en" class="lang-btn px-3 py-1.5 rounded-full">EN</button>
+        </div>
+        <button
+          id="mobileAuthBtn"
+          type="button"
+          class="px-4 py-2 rounded-full text-xs font-semibold btn-gold"
+        >
+          <span data-i18n="auth_btn">Ro‘yxatdan o‘tish / Login</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO SECTION & AUTO SLIDER
+       ========================================================================= -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-[#FAF7F2] via-[#F8E8EC] to-[#EFEBF9] dark:from-[#161116] dark:via-[#23171e] dark:to-[#1b1629] py-10 sm:py-14 lg:py-20">
+    <!-- Subtle Decorative Orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#E8B4C4]/35 dark:bg-[#8A74B8]/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#DCD4F0]/50 dark:bg-[#C59B4E]/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left space-y-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--surface-elevated)]/85 border border-[var(--border-soft)] text-xs font-semibold tracking-wider uppercase text-[var(--accent-gold)] shadow-sm">
+            <span>✦</span>
+            <span data-i18n="hero_badge">HAQIQIY HAUTE BEAUTÉ KOLLEKSIYASI</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08]">
+            BEAUTY <span class="italic text-[var(--accent-gold)]">STORE</span>
+          </h1>
+
+          <p id="heroSlogan" class="font-editorial italic text-xl sm:text-2xl lg:text-3xl text-[var(--text-primary)]">
+            Go‘zallik o‘zingdan boshlanadi!
+          </p>
+
+          <p id="heroDescription" class="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Dunyoning yetakchi kosmetika uylaridan saralangan tonal kremlar, terini yoshartiruvchi zardoblar, nafis atirlar va professional makiyaj vositalari endi bir joyda.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#products-section" class="px-7 py-3.5 rounded-full text-sm font-semibold btn-gold inline-flex items-center gap-2">
+              <span data-i18n="cta_shop">Xarid qilish</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <button
+              id="heroDetailsBtn"
+              type="button"
+              class="px-7 py-3.5 rounded-full text-sm font-semibold btn-outline-luxury inline-flex items-center gap-2"
+            >
+              <span data-i18n="cta_details">Batafsil</span>
+            </button>
+          </div>
+
+          <!-- Luxury Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-5 border-t border-[var(--border-subtle)] max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-[var(--accent-gold)]">20+</p>
+              <p data-i18n="stat_cats" class="text-[11px] sm:text-xs text-[var(--text-muted)]">Kategoriya</p>
+            </div>
+            <div>
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-[var(--accent-lilac)]">100%</p>
+              <p data-i18n="stat_orig" class="text-[11px] sm:text-xs text-[var(--text-muted)]">Original mahsulot</p>
+            </div>
+            <div>
+              <p class="font-editorial text-xl sm:text-2xl font-bold text-rose-500">4.9 ★</p>
+              <p data-i18n="stat_rating" class="text-[11px] sm:text-xs text-[var(--text-muted)]">Mijozlar bahosi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Auto-Advancing Cosmetics Slider -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border border-[var(--border-soft)] bg-[var(--surface-elevated)] aspect-[4/3] sm:aspect-[16/11]">
+            <div id="heroSlidesWrapper" class="w-full h-full relative">
+              <!-- Slides dynamically injected by JS -->
+            </div>
+
+            <!-- Prev / Next Slider Controls -->
+            <button
+              id="heroPrevBtn"
+              type="button"
+              aria-label="Previous slide"
+              class="absolute left-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[var(--surface-elevated)]/85 hover:bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-md flex items-center justify-center transition"
+            >
+              ‹
+            </button>
+            <button
+              id="heroNextBtn"
+              type="button"
+              aria-label="Next slide"
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[var(--surface-elevated)]/85 hover:bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-md flex items-center justify-center transition"
+            >
+              ›
+            </button>
+
+            <!-- Slide Dots -->
+            <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       TRENDING / BESTSELLERS CAROUSEL
+       ========================================================================= -->
+  <section class="py-12 sm:py-16 bg-[var(--bg-secondary)]/60 border-y border-[var(--border-subtle)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-lilac)]" data-i18n="carousel_tag">
+            TANLANGAN XITLAR
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold mt-1" data-i18n="carousel_title">
+            Eng ko‘p sotilayotgan mahsulotlar
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="carouselPrevBtn"
+            type="button"
+            aria-label="Scroll left"
+            class="w-10 h-10 rounded-full border border-[var(--border-soft)] bg-[var(--surface-elevated)] hover:bg-[var(--bg-blush)] flex items-center justify-center transition shadow-sm"
+          >
+            ←
+          </button>
+          <button
+            id="carouselNextBtn"
+            type="button"
+            aria-label="Scroll right"
+            class="w-10 h-10 rounded-full border border-[var(--border-soft)] bg-[var(--surface-elevated)] hover:bg-[var(--bg-blush)] flex items-center justify-center transition shadow-sm"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Carousel Track -->
+      <div id="bestsellersCarousel" class="flex gap-5 overflow-x-auto no-scrollbar pb-3 snap-x snap-mandatory scroll-smooth">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       20 CATEGORIES QUICK EXPLORER BAND
+       ========================================================================= -->
+  <section id="categories-band" class="py-12 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]" data-i18n="cats_tag">
+          20 TA MAXSUS YO‘NALISH
+        </span>
+        <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold mt-1" data-i18n="cats_title">
+          Kosmetika kategoriyalari
+        </h2>
+        <div class="gold-divider mx-auto mt-3"></div>
+      </div>
+
+      <!-- Interactive Category Pills -->
+      <div id="categoryPillsContainer" class="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FULL PRODUCT CATALOG, SEARCH, FILTERS & SORTING
+       ========================================================================= -->
+  <section id="products-section" class="py-12 sm:py-16 bg-gradient-to-b from-transparent via-[var(--bg-blush)]/30 to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]" data-i18n="catalog_tag">
+            KATALOG
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1" data-i18n="catalog_title">
+            Barcha kosmetika mahsulotlari
+          </h2>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative min-w-[230px]">
+            <input
+              id="catalogSearchInput"
+              type="text"
+              class="w-full pl-9 pr-4 py-2.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-soft)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+              placeholder="Nomi bo‘yicha qidirish..."
+            />
+            <svg class="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </div>
+
+          <select
+            id="categorySelectFilter"
+            class="px-4 py-2.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-soft)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+          >
+            <!-- Populated by JS -->
+          </select>
+
+          <select
+            id="sortSelect"
+            class="px-4 py-2.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border-soft)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+          >
+            <option value="featured" data-i18n="sort_featured">Saralash: Tanlangan</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Narx: Arzondan qimmatga</option>
+            <option value="price-desc" data-i18n="sort_price_desc">Narx: Qimmatdan arzonga</option>
+            <option value="rating-desc" data-i18n="sort_rating">Reyting bo‘yicha</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Collection Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[var(--border-subtle)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-collection="all" class="collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-i18n="tab_all">
+            Barchasi
+          </button>
+          <button data-collection="bestseller" class="collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-i18n="tab_bestsellers">
+            Eng ko‘p sotilgan
+          </button>
+          <button data-collection="new" class="collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-i18n="tab_new">
+            Yangi mahsulotlar
+          </button>
+          <button data-collection="sale" class="collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition" data-i18n="tab_sale">
+            Chegirmadagi mahsulotlar
+          </button>
+        </div>
+
+        <p id="resultsCounter" class="text-xs sm:text-sm text-[var(--text-muted)] font-medium"></p>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyProductsState" class="hidden text-center py-16 px-4 luxury-card max-w-lg mx-auto my-8">
+        <p class="font-editorial text-2xl font-semibold mb-2" data-i18n="empty_title">Mahsulot topilmadi</p>
+        <p class="text-sm text-[var(--text-muted)] mb-5" data-i18n="empty_desc">
+          Boshqa kalit so‘z bilan qidirib ko‘ring yoki filtrlarni tozalang.
+        </p>
+        <button id="resetAllFiltersBtn" type="button" class="px-6 py-2.5 rounded-full text-xs font-semibold btn-gold" data-i18n="reset_filters">
+          Filtrlarni tiklash
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ABOUT & CONTACT SECTION
+       ========================================================================= -->
+  <section id="about-section" class="py-14 sm:py-20 bg-[var(--bg-secondary)]/70 border-t border-[var(--border-subtle)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-lilac)]" data-i18n="about_tag">
+            BIZ HAQIMIZDA
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight" data-i18n="about_title">
+            Nafislik, sifat va ishonch uyg‘unligi
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed" data-i18n="about_p1">
+            BEAUTY STORE — har bir ayol va erkakning tabiiy go‘zalligini ta’kidlashga bag‘ishlangan zamonaviy kosmetika do‘koni. Biz dermatologik jihatdan sinovdan o‘tgan, sertifikatlangan va yuqori samarali formulalarni taqdim etamiz.
+          </p>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed" data-i18n="about_p2">
+            Kundalik teri parvarishidan tortib bayramona makiyaj to‘plamlarigacha bo‘lgan 20 ta yo‘nalishdagi mahsulotlarimiz sizga o‘zingizga bo‘lgan ishonchni bag‘ishlaydi.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
+              <p class="font-editorial font-bold text-base text-[var(--accent-gold)]" data-i18n="delivery_title">Tezkor yetkazib berish</p>
+              <p class="text-xs text-[var(--text-muted)] mt-1" data-i18n="delivery_desc">
+                Toshkent bo‘ylab 2–4 soat ichida, O‘zbekiston bo‘ylab 1–3 kunda ehtiyotkorlik bilan yetkaziladi.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
+              <p class="font-editorial font-bold text-base text-[var(--accent-lilac)]" data-i18n="privacy_title_short">Maxfiylik kafolati</p>
+              <p class="text-xs text-[var(--text-muted)] mt-1" data-i18n="privacy_desc_short">
+                Shaxsiy ma’lumotlaringiz va buyurtma tarixingiz qat’iy maxfiylik siyosati asosida himoyalanadi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div id="contact-section" class="lg:col-span-6 luxury-card p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]" data-i18n="contact_tag">
+                ALOQA MARKAZI
+              </span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-bold mt-1" data-i18n="contact_title">
+                Biz bilan bog‘laning
+              </h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-blush)] text-[var(--text-primary)]">24/7</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-[var(--bg-secondary)]/70">
+              <span class="text-lg">📍</span>
+              <div>
+                <p class="font-semibold" data-i18n="addr_label">Manzil</p>
+                <p class="text-[var(--text-secondary)]">Toshkent sh., Mirobod tumani, Amir Temur shoh ko‘chasi, 108-uy</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-[var(--bg-secondary)]/70">
+              <span class="text-lg">📞</span>
+              <div>
+                <p class="font-semibold" data-i18n="phone_label">Telefon</p>
+                <p class="text-[var(--text-secondary)]">+998 (71) 200-45-89 • +998 (90) 987-65-43</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-[var(--bg-secondary)]/70">
+              <span class="text-lg">✉️</span>
+              <div>
+                <p class="font-semibold" data-i18n="email_label">Elektron pochta</p>
+                <p class="text-[var(--text-secondary)]">hello@beautystore.uz</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactQuickForm" class="space-y-3 pt-1">
+            <input
+              id="contactNameInput"
+              type="text"
+              class="w-full px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+              placeholder="Ismingiz"
+            />
+            <textarea
+              id="contactMessageInput"
+              rows="2"
+              class="w-full px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+              placeholder="Xabaringiz yoki savolingiz..."
+            ></textarea>
+            <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold btn-gold" data-i18n="send_msg">
+              Xabar yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="bg-[var(--surface-elevated)] border-t border-[var(--border-soft)] pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-[var(--border-subtle)]">
+        <!-- Brand & Socials -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="font-editorial text-xl font-bold tracking-[0.14em]">BEAUTY STORE</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            Go‘zallik o‘zingdan boshlanadi! Nafis kosmetika, parvarish vositalari va eksklyuziv atirlar do‘koni.
+          </p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--bg-blush)] hover:brightness-95 transition"
+            >
+              Instagram
+            </a>
+            <a
+              href="https://t.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--bg-lilac)] hover:brightness-95 transition"
+            >
+              Telegram
+            </a>
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:brightness-95 transition"
+            >
+              YouTube
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="font-editorial font-bold text-base mb-3.5" data-i18n="footer_nav">Sahifalar</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+            <li><a href="#home" data-i18n="nav_home" class="hover:text-[var(--accent-gold)]">Bosh sahifa</a></li>
+            <li><a href="#products-section" data-i18n="nav_products" class="hover:text-[var(--accent-gold)]">Mahsulotlar</a></li>
+            <li><a href="#categories-band" data-i18n="nav_categories" class="hover:text-[var(--accent-gold)]">Kategoriyalar</a></li>
+            <li><a href="#about-section" data-i18n="nav_about" class="hover:text-[var(--accent-gold)]">Biz haqimizda</a></li>
+            <li><a href="#contact-section" data-i18n="nav_contact" class="hover:text-[var(--accent-gold)]">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <!-- Policies & Shipping -->
+        <div>
+          <h4 class="font-editorial font-bold text-base mb-3.5" data-i18n="footer_info">Ma’lumotlar</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+            <li>
+              <button id="openShippingInfoBtn" type="button" class="hover:text-[var(--accent-gold)] text-left" data-i18n="shipping_info">
+                Yetkazib berish haqida ma’lumot
+              </button>
+            </li>
+            <li>
+              <button id="openPrivacyInfoBtn" type="button" class="hover:text-[var(--accent-gold)] text-left" data-i18n="privacy_policy">
+                Maxfiylik siyosati
+              </button>
+            </li>
+            <li>
+              <button id="openArchitectureNoteBtn" type="button" class="hover:text-[var(--accent-gold)] text-left" data-i18n="arch_note_btn">
+                Arxitektura: index.html / style.css / script.js
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <h4 class="font-editorial font-bold text-base mb-3.5 text-[var(--text-primary)]" data-i18n="nav_contact">Aloqa</h4>
+          <p>📍 Toshkent sh., Amir Temur shoh ko‘chasi, 108</p>
+          <p>📞 +998 (71) 200-45-89</p>
+          <p>✉️ hello@beautystore.uz</p>
+          <p class="text-[11px] text-[var(--text-muted)] pt-1">
+            * HTML, CSS va JS tuzilmasi ushbu sahifada modulli tarzda ajratilgan (index.html, style.css, script.js).
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <p>© <span id="currentYear">2026</span> BEAUTY STORE. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></p>
+        <p data-i18n="slogan_footer">Go‘zallik o‘zingdan boshlanadi!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SLIDE-OVER CART DRAWER (SAVATCHA)
+       ========================================================================= -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden modal-backdrop flex justify-end">
+    <div id="cartDrawerPanel" class="w-full max-w-md bg-[var(--surface-elevated)] h-full shadow-2xl flex flex-col border-l border-[var(--border-soft)]">
+      <div class="p-5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold" data-i18n="cart_title">Savatcha</h3>
+          <p id="cartSubtitleCount" class="text-xs text-[var(--text-muted)]">0 ta mahsulot</p>
+        </div>
+        <button id="closeCartDrawerBtn" type="button" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center hover:bg-[var(--bg-secondary)]">
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="p-5 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/50 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span data-i18n="subtotal">Oraliq summa</span>
+            <span id="cartSubtotalDisplay" class="font-semibold">0 so‘m</span>
+          </div>
+          <div class="flex justify-between text-[var(--text-secondary)]">
+            <span data-i18n="delivery_fee">Yetkazib berish</span>
+            <span id="cartDeliveryDisplay" class="font-semibold text-emerald-600 dark:text-emerald-400">Bepul</span>
+          </div>
+          <div class="flex justify-between text-base font-bold pt-2 border-t border-[var(--border-subtle)]">
+            <span data-i18n="total_price">Umumiy narx</span>
+            <span id="cartTotalDisplay" class="text-[var(--accent-gold)] font-editorial text-lg">0 so‘m</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" type="button" class="w-full py-3.5 rounded-xl text-sm font-semibold btn-gold" data-i18n="checkout_btn">
+          Buyurtma berish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       WISHLIST DRAWER (SEVIMLILAR)
+       ========================================================================= -->
+  <div id="wishlistDrawerOverlay" class="fixed inset-0 z-50 hidden modal-backdrop flex justify-end">
+    <div class="w-full max-w-md bg-[var(--surface-elevated)] h-full shadow-2xl flex flex-col border-l border-[var(--border-soft)]">
+      <div class="p-5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold" data-i18n="wishlist_title">Sevimlilar ro‘yxati</h3>
+          <p class="text-xs text-[var(--text-muted)]" data-i18n="wishlist_sub">Sizga yoqqan mahsulotlar</p>
+        </div>
+        <button id="closeWishlistDrawerBtn" type="button" class="w-9 h-9 rounded-full border border-[var(--border-subtle)] flex items-center justify-center hover:bg-[var(--bg-secondary)]">
+          ✕
+        </button>
+      </div>
+      <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PRODUCT DETAIL MODAL
+       ========================================================================= -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card bg-[var(--surface-elevated)] w-full max-w-3xl max-h-[90vh] overflow-y-auto relative p-5 sm:p-7">
+      <button
+        id="closeProductDetailModal"
+        type="button"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[var(--bg-secondary)] hover:bg-[var(--bg-blush)] flex items-center justify-center font-semibold"
+      >
+        ✕
+      </button>
+      <div id="productDetailContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       REGISTRATION & LOGIN MODAL (RO‘YXATDAN O‘TISH / LOGIN)
+       ========================================================================= -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card bg-[var(--surface-elevated)] w-full max-w-md p-6 sm:p-7 relative max-h-[92vh] overflow-y-auto">
+      <button
+        id="closeAuthModal"
+        type="button"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[var(--bg-secondary)] hover:bg-[var(--bg-blush)] flex items-center justify-center"
+      >
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]">BEAUTY STORE</span>
+        <h3 id="authModalTitle" class="font-editorial text-2xl font-bold mt-1" data-i18n="reg_title">
+          Ro‘yxatdan o‘tish
+        </h3>
+        <p id="authModalSubtitle" class="text-xs text-[var(--text-muted)] mt-1" data-i18n="reg_sub">
+          Eksklyuziv chegirmalar va shaxsiy kabinet imkoniyatlari
+        </p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" novalidate class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_fullname">Ism va familiya</label>
+          <input
+            id="regFullname"
+            type="text"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="Madina Karimova"
+          />
+          <p id="errFullname" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_phone">Telefon raqami</label>
+          <input
+            id="regPhone"
+            type="tel"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="+998 90 123 45 67"
+          />
+          <p id="errPhone" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_email">Elektron pochta</label>
+          <input
+            id="regEmail"
+            type="email"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="madina@example.com"
+          />
+          <p id="errEmail" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_password">Parol</label>
+          <input
+            id="regPassword"
+            type="password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="Kamida 6 ta belgi"
+          />
+          <p id="errPassword" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_confirm">Parolni tasdiqlash</label>
+          <input
+            id="regConfirmPassword"
+            type="password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="Parolni qayta kiriting"
+          />
+          <p id="errConfirmPassword" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold btn-gold mt-2" data-i18n="reg_submit">
+          Ro‘yxatdan o‘tish
+        </button>
+
+        <div id="regSuccessBanner" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center"></div>
+
+        <p class="text-center text-xs text-[var(--text-secondary)] pt-2">
+          <button id="switchToLoginBtn" type="button" class="font-semibold text-[var(--accent-gold)] underline" data-i18n="switch_to_login">
+            Login oynasiga o‘tish
+          </button>
+        </p>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_email">Elektron pochta</label>
+          <input
+            id="loginEmail"
+            type="email"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="madina@example.com"
+          />
+          <p id="errLoginEmail" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1" data-i18n="label_password">Parol</label>
+          <input
+            id="loginPassword"
+            type="password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-gold)]"
+            placeholder="••••••••"
+          />
+          <p id="errLoginPassword" class="text-[11px] text-rose-500 mt-1 hidden"></p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold btn-gold" data-i18n="login_submit">
+          Kirish (Login)
+        </button>
+
+        <div id="loginSuccessBanner" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-medium text-center"></div>
+
+        <p class="text-center text-xs text-[var(--text-secondary)] pt-2">
+          <button id="switchToRegisterBtn" type="button" class="font-semibold text-[var(--accent-gold)] underline" data-i18n="switch_to_register">
+            Ro‘yxatdan o‘tish oynasiga qaytish
+          </button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CHECKOUT & INFO MODAL
+       ========================================================================= -->
+  <div id="infoCheckoutModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="luxury-card bg-[var(--surface-elevated)] w-full max-w-lg p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+      <button
+        id="closeInfoCheckoutModal"
+        type="button"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[var(--bg-secondary)] hover:bg-[var(--bg-blush)] flex items-center justify-center"
+      >
+        ✕
+      </button>
+      <div id="infoCheckoutContent" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =========================================================================
+       SEPARATE JAVASCRIPT APPLICATION LOGIC (script.js)
+       20 Categories, 22 Cosmetics Products with unique high-res Unsplash/Pexels
+       photography, UZ/RU/EN localization, Light/Dark theme, Search, Filter,
+       Sort, Carousel, Hero Slider, Cart, Wishlist, Modals & Validation.
+       ========================================================================= -->
+  <script id="script.js">
+    (function () {
+      "use strict";
+
+      // -----------------------------------------------------------------------
+      // 1. 20 CATEGORIES DEFINITION (UZ / RU / EN)
+      // -----------------------------------------------------------------------
+      const CATEGORIES = [
+        { id: "tonal-krem", uz: "Tonal krem", ru: "Тональный крем", en: "Foundation" },
+        { id: "konsiler", uz: "Konsiler", ru: "Консилер", en: "Concealer" },
+        { id: "pudra", uz: "Pudra", ru: "Пудра", en: "Powder" },
+        { id: "rumyana", uz: "Rumyana", ru: "Румяна", en: "Blush" },
+        { id: "highlighter", uz: "Highlighter", ru: "Хайлайтер", en: "Highlighter" },
+        { id: "lab-boyogi", uz: "Lab bo‘yog‘i", ru: "Помада для губ", en: "Lipstick" },
+        { id: "lab-qalami", uz: "Lab qalami", ru: "Карандаш для губ", en: "Lip Liner" },
+        { id: "maskara", uz: "Maskara", ru: "Тушь для ресниц", en: "Mascara" },
+        { id: "koz-tenlari", uz: "Ko‘z tenlari", ru: "Тени для век", en: "Eyeshadow" },
+        { id: "parfyum", uz: "Parfyum", ru: "Парфюм", en: "Perfume" },
+        { id: "yuz-kremi", uz: "Yuz kremi", ru: "Крем для лица", en: "Face Cream" },
+        { id: "serum", uz: "Serum", ru: "Сыворотка", en: "Serum" },
+        { id: "spf-krem", uz: "SPF krem", ru: "SPF крем", en: "SPF Cream" },
+        { id: "yuz-yuvish-geli", uz: "Yuz yuvish geli", ru: "Гель для умывания", en: "Cleansing Gel" },
+        { id: "skrab", uz: "Skrab", ru: "Скраб", en: "Body & Face Scrub" },
+        { id: "kosmetik-chotkalar", uz: "Kosmetik cho‘tkalar", ru: "Кисти для макияжа", en: "Makeup Brushes" },
+        { id: "makiyaj-toplamlari", uz: "Makiyaj to‘plamlari", ru: "Наборы макияжа", en: "Makeup Sets" },
+        { id: "soch-parvarishi", uz: "Soch parvarishi", ru: "Уход за волосами", en: "Hair Care" },
+        { id: "tana-parvarishi", uz: "Tana parvarishi", ru: "Уход за телом", en: "Body Care" },
+        { id: "makiyaj-sumkalari", uz: "Makiyaj sumkalari", ru: "Косметички", en: "Makeup Bags" },
+      ];
+
+      // -----------------------------------------------------------------------
+      // 2. 22 DISTINCT COSMETICS PRODUCTS (1 per category + 2 extra luxury items)
+      // Every single item uses a unique, verified high-resolution beauty photo URL.
+      // -----------------------------------------------------------------------
+      const FALLBACK_BEAUTY_IMAGE =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+            <defs>
+              <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8E8EC"/>
+                <stop offset="55%" stop-color="#FAF7F2"/>
+                <stop offset="100%" stop-color="#EFEBF9"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#bg)"/>
+            <circle cx="400" cy="270" r="110" fill="none" stroke="#C59B4E" stroke-width="2" stroke-opacity="0.5"/>
+            <path d="M400 205L414 252L462 266L414 280L400 328L386 280L338 266L386 252L400 205Z" fill="#C59B4E" fill-opacity="0.75"/>
+            <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" letter-spacing="6" fill="#1F191C">BEAUTY STORE</text>
+            <text x="400" y="462" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#8A74B8">HAUTE BEAUTÉ ATELIER</text>
+          </svg>
+        `);
+
+      const PRODUCTS = [
+        {
+          id: 1,
+          categoryId: "tonal-krem",
+          name: {
+            uz: "Velvet Silk Tonal Krem SPF 20",
+            ru: "Бархатный тональный крем Velvet Silk SPF 20",
+            en: "Velvet Silk Foundation SPF 20",
+          },
+          desc: {
+            uz: "Tabiiy yarim-mat qoplama beruvchi, terida og‘irlik qilmaydigan hashamatli tonal krem.",
+            ru: "Роскошный тональный крем с естественным полуматовым финишем и невесомой текстурой.",
+            en: "Weightless luxury foundation delivering a luminous satin-matte finish for 16 hours.",
+          },
+          variant: { uz: "02 Warm Ivory", ru: "02 Тёплая слоновая кость", en: "02 Warm Ivory" },
+          price: 385000,
+          discountPrice: 310000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 2,
+          categoryId: "konsiler",
+          name: {
+            uz: "Luminous Gaze Konsiler",
+            ru: "Сияющий консилер Luminous Gaze",
+            en: "Luminous Gaze Concealer",
+          },
+          desc: {
+            uz: "Ko‘z ostidagi qorayishni mayin yashiruvchi va namlantiruvchi yuqori aniqlikdagi konsiler.",
+            ru: "Увлажняющий консилер высокой стойкости, мягко маскирующий тёмные круги под глазами.",
+            en: "Crease-resistant brightening concealer that smooths under-eye shadows effortlessly.",
+          },
+          variant: { uz: "01 Porcelain Rose", ru: "01 Фарфоровая роза", en: "01 Porcelain Rose" },
+          price: 245000,
+          discountPrice: 215000,
+          rating: 4.8,
+          bestseller: true,
+          isNew: true,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 3,
+          categoryId: "pudra",
+          name: {
+            uz: "Cashmere Veil Kompak Pudra",
+            ru: "Компактная пудра Cashmere Veil",
+            en: "Cashmere Veil Compact Powder",
+          },
+          desc: {
+            uz: "Teri tuzilmasini silliqlovchi, ortiqcha yog‘lanishni bartaraf etuvchi mayin presslangan pudra.",
+            ru: "Нежная прессованная пудра, выравнивающая рельеф кожи и убирающая жирный блеск.",
+            en: "Finely milled blurring powder that locks makeup in place with a soft-focus veil.",
+          },
+          variant: { uz: "03 Champagne Sand", ru: "03 Шампань песок", en: "03 Champagne Sand" },
+          price: 295000,
+          discountPrice: 295000,
+          rating: 4.8,
+          bestseller: false,
+          isNew: true,
+          onSale: false,
+          image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 4,
+          categoryId: "rumyana",
+          name: {
+            uz: "Rose Petal Suyuq Rumyana",
+            ru: "Жидкие румяна Rose Petal",
+            en: "Rose Petal Liquid Blush",
+          },
+          desc: {
+            uz: "Yanoqlarga yangi uzilgan atirguldek tabiiy pushti tus va yengil jilo beruvchi suyuq rumyana.",
+            ru: "Жидкие румяна, придающие скулам свежий румянец лепестков роз и деликатное сияние.",
+            en: "Buildable dew-kissed liquid blush that melts seamlessly into cheeks.",
+          },
+          variant: { uz: "Petal Blossom", ru: "Лепесток розы", en: "Petal Blossom" },
+          price: 230000,
+          discountPrice: 189000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 5,
+          categoryId: "highlighter",
+          name: {
+            uz: "Golden Aura Highlighter",
+            ru: "Хайлайтер Golden Aura",
+            en: "Golden Aura Highlighter",
+          },
+          desc: {
+            uz: "Oltin va marvarid zarralari bilan boyitilgan yorqin highlighter — yuzning baland nuqtalari uchun.",
+            ru: "Сияющий хайлайтер с золотисто-жемчужными микрочастицами для выразительных акцентов.",
+            en: "Champagne-gold illuminating highlighter for a radiant, glass-skin glow.",
+          },
+          variant: { uz: "24K Champagne", ru: "24K Шампань", en: "24K Champagne" },
+          price: 270000,
+          discountPrice: 229000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://www.japanshopfuji.com/cdn/shop/files/1-7-2026_185335_manage.wix.com.jpg?v=1782914203&width=1240",
+        },
+        {
+          id: 6,
+          categoryId: "lab-boyogi",
+          name: {
+            uz: "Rouge Velours Satin Lab Bo‘yog‘i",
+            ru: "Сатиновая помада Rouge Velours",
+            en: "Rouge Velours Satin Lipstick",
+          },
+          desc: {
+            uz: "Lablarni quritmaydigan, boy pigmentli va mayin atlas rang beruvchi hashamatli lab bo‘yog‘i.",
+            ru: "Насыщенная сатиновая помада с ухаживающими маслами для мягкости и глубины цвета.",
+            en: "Richly pigmented satin lipstick infused with shea butter for plush comfort.",
+          },
+          variant: { uz: "18 Dusty Rose", ru: "18 Пыльная роза", en: "18 Dusty Rose" },
+          price: 210000,
+          discountPrice: 175000,
+          rating: 5.0,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 7,
+          categoryId: "lab-qalami",
+          name: {
+            uz: "Sculpt & Define Lab Qalami",
+            ru: "Карандаш для губ Sculpt & Define",
+            en: "Sculpt & Define Lip Liner",
+          },
+          desc: {
+            uz: "Lab konturini aniq chizuvchi va lab bo‘yog‘ining yoyilishining oldini oluvchi yumshoq qalam.",
+            ru: "Мягкий стойкий карандаш для чёткого контура губ без растекания помады.",
+            en: "Creamy precision lip liner that shapes and prevents feathering.",
+          },
+          variant: { uz: "05 Mauve Nude", ru: "05 Лиловый нюд", en: "05 Mauve Nude" },
+          price: 135000,
+          discountPrice: 135000,
+          rating: 4.7,
+          bestseller: false,
+          isNew: true,
+          onSale: false,
+          image: "https://inglot.uz/upload/iblock/2d8/1uwhie1sov6boghlekhfq3hxcnwqakg3.jpg",
+        },
+        {
+          id: 8,
+          categoryId: "maskara",
+          name: {
+            uz: "Lash Couture Hajm Beruvchi Maskara",
+            ru: "Тушь для объёма Lash Couture",
+            en: "Lash Couture Volume Mascara",
+          },
+          desc: {
+            uz: "Kipriklarni bir-biriga yopishtirmasdan quyuq hajm va nafis qayrilma beruvchi ultra-qora maskara.",
+            ru: "Ультрачёрная тушь для выразительного объёма и подкручивания ресниц без комочков.",
+            en: "Lifting and volumizing mascara that coats every lash from root to tip.",
+          },
+          variant: { uz: "Obsidian Noir", ru: "Обсидиановый нуар", en: "Obsidian Noir" },
+          price: 220000,
+          discountPrice: 185000,
+          rating: 4.8,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 9,
+          categoryId: "koz-tenlari",
+          name: {
+            uz: "Lilac Dream 12-Rangli Ko‘z Tenlari",
+            ru: "Палетка теней Lilac Dream (12 оттенков)",
+            en: "Lilac Dream 12-Shade Eyeshadow Palette",
+          },
+          desc: {
+            uz: "Mayin binafsha, shampan va bronza ranglardagi mat hamda metallik ko‘z tenlari to‘plami.",
+            ru: "Гармония сиреневых, шампанских и бронзовых матовых и шиммерных оттенков.",
+            en: "Curated palette of velvety mattes and shimmering lilacs, roses, and golds.",
+          },
+          variant: { uz: "12 Shades Palette", ru: "Палетка 12 оттенков", en: "12 Shades Palette" },
+          price: 360000,
+          discountPrice: 299000,
+          rating: 4.9,
+          bestseller: false,
+          isNew: true,
+          onSale: true,
+          image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXwXGDcR9hv2aZKbDiNhkvVAnX3OwrqaKJIUIUKieuPg&s",
+        },
+        {
+          id: 10,
+          categoryId: "parfyum",
+          name: {
+            uz: "Fleur d’Or Eau de Parfum 100ml",
+            ru: "Парфюмерная вода Fleur d’Or 100 мл",
+            en: "Fleur d’Or Eau de Parfum 100ml",
+          },
+          desc: {
+            uz: "Oq yasemin, atirgul, vanil va sandal daraxti notalariga ega nafis va uzoq saqlanuvchi parfyum.",
+            ru: "Изысканный шлейфовый аромат с нотами белого жасмина, розы, ванили и сандала.",
+            en: "Signature floral-amber fragrance blending white jasmine, rose petal, and warm vanilla.",
+          },
+          variant: { uz: "100 ml Eau de Parfum", ru: "100 мл Парфюмерная вода", en: "100 ml Eau de Parfum" },
+          price: 890000,
+          discountPrice: 745000,
+          rating: 5.0,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 11,
+          categoryId: "yuz-kremi",
+          name: {
+            uz: "Hydro Silk Chuqur Namlantiruvchi Yuz Kremi",
+            ru: "Увлажняющий крем для лица Hydro Silk",
+            en: "Hydro Silk Deep Moisture Cream",
+          },
+          desc: {
+            uz: "Gialuron kislotasi va keramidlar bilan terining namlik muvozanatini 48 soat saqlovchi krem.",
+            ru: "Интенсивно увлажняющий крем с гиалуроновой кислотой и керамидами для гладкости кожи.",
+            en: "Barrier-replenishing cream with hyaluronic acid and ceramides for supple skin.",
+          },
+          variant: { uz: "50 ml Jar", ru: "Баночка 50 мл", en: "50 ml Jar" },
+          price: 420000,
+          discountPrice: 365000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 12,
+          categoryId: "serum",
+          name: {
+            uz: "Vita-C & Peptide Yuz Zardobi (Serum)",
+            ru: "Сыворотка Vita-C & Peptide",
+            en: "Vita-C & Peptide Radiance Serum",
+          },
+          desc: {
+            uz: "Teri rangini tiniqlashtiruvchi, dog‘larni kamaytiruvchi va elastiklik beruvchi konsentrlangan serum.",
+            ru: "Концентрированная сыворотка для сияния, выравнивания тона и упругости кожи.",
+            en: "Brightening and firming serum combining stabilized Vitamin C with peptides.",
+          },
+          variant: { uz: "30 ml Dropper", ru: "Флакон-пипетка 30 мл", en: "30 ml Dropper" },
+          price: 450000,
+          discountPrice: 380000,
+          rating: 5.0,
+          bestseller: true,
+          isNew: true,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 13,
+          categoryId: "spf-krem",
+          name: {
+            uz: "Sun Shield Invisible SPF 50+ PA++++",
+            ru: "Солнцезащитный крем Sun Shield SPF 50+",
+            en: "Sun Shield Invisible SPF 50+ PA++++",
+          },
+          desc: {
+            uz: "Oq iz qoldirmaydigan, UVA/UVB nurlaridan ishonchli himoya qiluvchi yengil quyoshdan himoya kremi.",
+            ru: "Невесомый солнцезащитный флюид без белых следов с высокой степенью защиты.",
+            en: "Weightless invisible-finish broad-spectrum sunscreen with zero white cast.",
+          },
+          variant: { uz: "50 ml SPF 50+", ru: "50 мл SPF 50+", en: "50 ml SPF 50+" },
+          price: 265000,
+          discountPrice: 265000,
+          rating: 4.8,
+          bestseller: false,
+          isNew: true,
+          onSale: false,
+          image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 14,
+          categoryId: "yuz-yuvish-geli",
+          name: {
+            uz: "Pure Dew Yumshoq Yuz Yuvish Geli",
+            ru: "Мягкий гель для умывания Pure Dew",
+            en: "Pure Dew Gentle Cleansing Gel",
+          },
+          desc: {
+            uz: "Terini quritmasdan makiyaj qoldiqlari va ifloslanishlarni chuqur tozalovchi pH-muvozanatli gel.",
+            ru: "Бережный очищающий гель с нейтральным pH для свежести и чистоты без сухости.",
+            en: "pH-balanced daily gel cleanser that purifies without stripping natural moisture.",
+          },
+          variant: { uz: "150 ml Pump", ru: "Флакон с дозатором 150 мл", en: "150 ml Pump" },
+          price: 195000,
+          discountPrice: 165000,
+          rating: 4.8,
+          bestseller: false,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 15,
+          categoryId: "skrab",
+          name: {
+            uz: "Honey Almond Mayin Skrab",
+            ru: "Мягкий скраб Honey Almond",
+            en: "Honey Almond Polishing Scrub",
+          },
+          desc: {
+            uz: "Tabiiy asal va maydalangan bodom zarralari bilan terini muloyim yangilovchi skrab.",
+            ru: "Деликатный обновляющий скраб с экстрактом мёда и миндальной пудрой.",
+            en: "Gentle exfoliating polish with sweet almond and honey extract for silky skin.",
+          },
+          variant: { uz: "120 ml Jar", ru: "Баночка 120 мл", en: "120 ml Jar" },
+          price: 215000,
+          discountPrice: 215000,
+          rating: 4.7,
+          bestseller: false,
+          isNew: true,
+          onSale: false,
+          image: "https://cdn.parfumgallery.uz/w:1080/t:10:ffffff/q:90/plain/https://gts-core-prod-images.fra1.cdn.digitaloceanspaces.com/image/68f80723afb4ea75e9a41a0a/file/d11b6c76c43ff1e59eef32d6fc18daa9.jpg@webp",
+        },
+        {
+          id: 16,
+          categoryId: "kosmetik-chotkalar",
+          name: {
+            uz: "Atelier Gold 8-Talik Kosmetik Cho‘tkalar",
+            ru: "Набор кистей Atelier Gold (8 шт.)",
+            en: "Atelier Gold 8-Piece Brush Set",
+          },
+          desc: {
+            uz: "Tonal krem, pudra, rumyana va ko‘z tenlari uchun ultra-yumshoq sintetik va tabiiy tolali cho‘tkalar.",
+            ru: "Набор профессиональных кистей для лица и глаз с ультрамягким ворсом и золотистым ободком.",
+            en: "Luxury 8-piece face and eye brush set with ultra-soft bristles and gold ferrules.",
+          },
+          variant: { uz: "8 Brushes + Case", ru: "8 кистей + чехол", en: "8 Brushes + Case" },
+          price: 490000,
+          discountPrice: 399000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 17,
+          categoryId: "makiyaj-toplamlari",
+          name: {
+            uz: "Royal Glamour To‘liq Makiyaj To‘plami",
+            ru: "Подарочный набор Royal Glamour",
+            en: "Royal Glamour Complete Makeup Set",
+          },
+          desc: {
+            uz: "Toshkent va bayram sovg‘alari uchun maxsus qutidagi lab bo‘yog‘i, maskara, rumyana va highlighter to‘plami.",
+            ru: "Роскошный подарочный набор с помадой, тушью, румянами и хайлайтером в фирменной коробке.",
+            en: "Curated gift box featuring full-size lipstick, mascara, blush, and glowing highlighter.",
+          },
+          variant: { uz: "Luxury Gift Box", ru: "Подарочная коробка", en: "Luxury Gift Box" },
+          price: 680000,
+          discountPrice: 549000,
+          rating: 5.0,
+          bestseller: true,
+          isNew: true,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 18,
+          categoryId: "soch-parvarishi",
+          name: {
+            uz: "Argan Silk Sochlar Uchun Tiklovchi Yog‘",
+            ru: "Восстанавливающее масло для волос Argan Silk",
+            en: "Argan Silk Hair Repair Elixir",
+          },
+          desc: {
+            uz: "Marokash argan moyi bilan sochlarga ipdek mayinlik, jilo va issiqlikdan himoya beruvchi eliksir.",
+            ru: "Питательный эликсир с аргановым маслом для гладкости, блеска и защиты волос.",
+            en: "Nourishing argan oil elixir that tames frizz, adds mirror shine, and softens hair.",
+          },
+          variant: { uz: "100 ml Serum Oil", ru: "Масло-сыворотка 100 мл", en: "100 ml Serum Oil" },
+          price: 310000,
+          discountPrice: 260000,
+          rating: 4.8,
+          bestseller: false,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 19,
+          categoryId: "tana-parvarishi",
+          name: {
+            uz: "Vanilla Orchid Tana Losoni",
+            ru: "Лосьон для тела Vanilla Orchid",
+            en: "Vanilla Orchid Silky Body Lotion",
+          },
+          desc: {
+            uz: "Vanil orxideyasi va shi yog‘i bilan boyitilgan, tez singib ketuvchi nafis tana parvarishi losoni.",
+            ru: "Нежный лосьон для тела с ароматом ванильной орхидеи и маслом ши для бархатистой кожи.",
+            en: "Velvety daily body lotion scented with vanilla orchid for soft, pampered skin.",
+          },
+          variant: { uz: "250 ml Bottle", ru: "Флакон 250 мл", en: "250 ml Bottle" },
+          price: 255000,
+          discountPrice: 255000,
+          rating: 4.8,
+          bestseller: false,
+          isNew: true,
+          onSale: false,
+          image: "https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 20,
+          categoryId: "makiyaj-sumkalari",
+          name: {
+            uz: "Blush Quilted Sayohat Makiyaj Sumkasi",
+            ru: "Стёганая косметичка Blush Quilted",
+            en: "Blush Quilted Travel Makeup Bag",
+          },
+          desc: {
+            uz: "Suv o‘tkazmaydigan astar va nafis tikilgan dizaynga ega ixcham hamda sig‘imli kosmetika sumkasi.",
+            ru: "Элегантная стёганая косметичка с влагостойкой подкладкой для путешествий и дома.",
+            en: "Plush quilted pouch with water-resistant lining for effortless beauty organization.",
+          },
+          variant: { uz: "Blush & Gold Zip", ru: "Пудровый + золото", en: "Blush & Gold Zip" },
+          price: 190000,
+          discountPrice: 155000,
+          rating: 4.9,
+          bestseller: true,
+          isNew: false,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1571875257727-256c39da42af?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 21,
+          categoryId: "parfyum",
+          name: {
+            uz: "Velvet Amber Kecha Parfyumi 50ml",
+            ru: "Вечерний аромат Velvet Amber 50 мл",
+            en: "Velvet Amber Evening Parfum 50ml",
+          },
+          desc: {
+            uz: "Kechki tantanalar uchun yaratilgan iliq ambra, iris va qora smorodina notali chuqur parfyum.",
+            ru: "Чувственный вечерний аромат с аккордами амбры, ириса и чёрной смородины.",
+            en: "Sensual evening parfum with warm amber, powdery iris, and blackcurrant.",
+          },
+          variant: { uz: "50 ml Parfum", ru: "50 мл Парфюм", en: "50 ml Parfum" },
+          price: 640000,
+          discountPrice: 575000,
+          rating: 4.9,
+          bestseller: false,
+          isNew: true,
+          onSale: true,
+          image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=80",
+        },
+        {
+          id: 22,
+          categoryId: "serum",
+          name: {
+            uz: "Niacinamide 10% Tiniqlashtiruvchi Serum",
+            ru: "Сыворотка Niacinamide 10%",
+            en: "Niacinamide 10% Refining Serum",
+          },
+          desc: {
+            uz: "Teshiklarni toraytiruvchi va teri to‘qimasini bir xil qiluvchi yengil kundalik zardob.",
+            ru: "Лёгкая сыворотка с ниацинамидом 10% для сужения пор и ровного тона кожи.",
+            en: "Pore-refining daily serum with 10% niacinamide and zinc for balanced radiance.",
+          },
+          variant: { uz: "30 ml Bottle", ru: "Флакон 30 мл", en: "30 ml Bottle" },
+          price: 320000,
+          discountPrice: 320000,
+          rating: 4.8,
+          bestseller: true,
+          isNew: false,
+          onSale: false,
+          image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80",
+        },
+      ];
+
+      // -----------------------------------------------------------------------
+      // 3. HERO AUTO-SLIDER DATA
+      // -----------------------------------------------------------------------
+      const HERO_SLIDES = [
+        {
+          image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=85",
+          tag: { uz: "YANGI KOLLEKSIYA", ru: "НОВАЯ КОЛЛЕКЦИЯ", en: "NEW COLLECTION" },
+          title: {
+            uz: "Porlab turuvchi teri va nafis makiyaj",
+            ru: "Сияющая кожа и безупречный макияж",
+            en: "Radiant Skin & Effortless Glamour",
+          },
+          productId: 12,
+        },
+        {
+          image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1400&q=85",
+          tag: { uz: "HAUTE PARFUMERIE", ru: "ВЫСОКАЯ ПАРФЮМЕРИЯ", en: "HAUTE PARFUMERIE" },
+          title: {
+            uz: "Fleur d’Or — unutilmas atir ifori",
+            ru: "Fleur d’Or — незабываемый шлейф",
+            en: "Fleur d’Or — Signature Eau de Parfum",
+          },
+          productId: 10,
+        },
+        {
+          image: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=85",
+          tag: { uz: "MAXSUS CHEGIRMA", ru: "СПЕЦИАЛЬНАЯ СКИДКА", en: "LIMITED OFFER" },
+          title: {
+            uz: "Royal Glamour makiyaj to‘plamlari",
+            ru: "Наборы макияжа Royal Glamour",
+            en: "Royal Glamour Curated Sets",
+          },
+          productId: 17,
+        },
+      ];
+
+      // -----------------------------------------------------------------------
+      // 4. LOCALIZATION DICTIONARY (UZ / RU / EN)
+      // -----------------------------------------------------------------------
+      const I18N = {
+        uz: {
+          announcement: "✨ Toshkent bo‘ylab tezkor yetkazib berish • Yangi kolleksiyaga 25% gacha chegirma!",
+          nav_home: "Bosh sahifa",
+          nav_products: "Mahsulotlar",
+          nav_categories: "Kategoriyalar",
+          nav_discounts: "Chegirmalar",
+          nav_about: "Biz haqimizda",
+          nav_contact: "Aloqa",
+          auth_btn: "Ro‘yxatdan o‘tish / Login",
+          hero_badge: "HAQIQIY HAUTE BEAUTÉ KOLLEKSIYASI",
+          hero_slogan: "Go‘zallik o‘zingdan boshlanadi!",
+          hero_desc: "Dunyoning yetakchi kosmetika uylaridan saralangan tonal kremlar, terini yoshartiruvchi zardoblar, nafis atirlar va professional makiyaj vositalari endi bir joyda.",
+          cta_shop: "Xarid qilish",
+          cta_details: "Batafsil",
+          stat_cats: "Kategoriya",
+          stat_orig: "Original mahsulot",
+          stat_rating: "Mijozlar bahosi",
+          carousel_tag: "TANLANGAN XITLAR",
+          carousel_title: "Eng ko‘p sotilayotgan mahsulotlar",
+          cats_tag: "20 TA MAXSUS YO‘NALISH",
+          cats_title: "Kosmetika kategoriyalari",
+          all_categories: "Barchasi",
+          catalog_tag: "KATALOG",
+          catalog_title: "Barcha kosmetika mahsulotlari",
+          sort_featured: "Saralash: Tanlangan",
+          sort_price_asc: "Narx: Arzondan qimmatga",
+          sort_price_desc: "Narx: Qimmatdan arzonga",
+          sort_rating: "Reyting bo‘yicha",
+          tab_all: "Barchasi",
+          tab_bestsellers: "Eng ko‘p sotilgan",
+          tab_new: "Yangi mahsulotlar",
+          tab_sale: "Chegirmadagi mahsulotlar",
+          add_to_cart: "Savatchaga qo‘shish",
+          details_btn: "Batafsil ma'lumot",
+          empty_title: "Mahsulot topilmadi",
+          empty_desc: "Boshqa kalit so‘z bilan qidirib ko‘ring yoki filtrlarni tozalang.",
+          reset_filters: "Filtrlarni tiklash",
+          about_tag: "BIZ HAQIMIZDA",
+          about_title: "Nafislik, sifat va ishonch uyg‘unligi",
+          about_p1: "BEAUTY STORE — har bir insonning tabiiy go‘zalligini ta’kidlashga bag‘ishlangan zamonaviy kosmetika do‘koni. Biz dermatologik jihatdan sinovdan o‘tgan va yuqori sifatli mahsulotlarni taqdim etamiz.",
+          about_p2: "Kundalik teri parvarishidan tortib bayramona makiyaj to‘plamlarigacha bo‘lgan 20 ta yo‘nalishdagi mahsulotlarimiz sizga o‘zingizga bo‘lgan ishonchni bag‘ishlaydi.",
+          delivery_title: "Tezkor yetkazib berish",
+          delivery_desc: "Toshkent bo‘ylab 2–4 soat ichida, O‘zbekiston bo‘ylab 1–3 kunda yetkazib beriladi.",
+          privacy_title_short: "Maxfiylik kafolati",
+          privacy_desc_short: "Shaxsiy ma’lumotlaringiz va buyurtmalaringiz qat’iy maxfiylik siyosati asosida himoyalanadi.",
+          contact_tag: "ALOQA MARKAZI",
+          contact_title: "Biz bilan bog‘laning",
+          addr_label: "Manzil",
+          phone_label: "Telefon",
+          email_label: "Elektron pochta",
+          send_msg: "Xabar yuborish",
+          footer_nav: "Sahifalar",
+          footer_info: "Ma’lumotlar",
+          shipping_info: "Yetkazib berish haqida ma’lumot",
+          privacy_policy: "Maxfiylik siyosati",
+          arch_note_btn: "Arxitektura: index.html / style.css / script.js",
+          rights: "Barcha huquqlar himoyalangan.",
+          slogan_footer: "Go‘zallik o‘zingdan boshlanadi!",
+          cart_title: "Savatcha",
+          wishlist_title: "Sevimlilar ro‘yxati",
+          wishlist_sub: "Sizga yoqqan mahsulotlar",
+          subtotal: "Oraliq summa",
+          delivery_fee: "Yetkazib berish",
+          free_delivery: "Bepul",
+          total_price: "Umumiy narx",
+          checkout_btn: "Buyurtma berish",
+          reg_title: "Ro‘yxatdan o‘tish",
+          reg_sub: "Eksklyuziv chegirmalar va shaxsiy kabinet imkoniyatlari",
+          login_title: "Tizimga kirish",
+          login_sub: "BEAUTY STORE hisobingizga kiring",
+          label_fullname: "Ism va familiya",
+          label_phone: "Telefon raqami",
+          label_email: "Elektron pochta",
+          label_password: "Parol",
+          label_confirm: "Parolni tasdiqlash",
+          reg_submit: "Ro‘yxatdan o‘tish",
+          login_submit: "Kirish (Login)",
+          switch_to_login: "Login oynasiga o‘tish",
+          switch_to_register: "Ro‘yxatdan o‘tish oynasiga qaytish",
+          badge_sale: "CHEGIRMA",
+          badge_new: "YANGI",
+          badge_hit: "XIT",
+          currency: "so‘m",
+          search_placeholder: "Mahsulot nomini kiriting...",
+        },
+        ru: {
+          announcement: "✨ Быстрая доставка по Ташкенту • Скидки до 25% на новую коллекцию!",
+          nav_home: "Главная",
+          nav_products: "Товары",
+          nav_categories: "Категории",
+          nav_discounts: "Скидки",
+          nav_about: "О нас",
+          nav_contact: "Контакты",
+          auth_btn: "Регистрация / Вход",
+          hero_badge: "КОЛЛЕКЦИЯ HAUTE BEAUTÉ",
+          hero_slogan: "Красота начинается с тебя!",
+          hero_desc: "Тональные кремы, сыворотки, изысканные ароматы и профессиональные средства макияжа из 20 категорий для вашей ежедневной красоты.",
+          cta_shop: "Купить сейчас",
+          cta_details: "Подробнее",
+          stat_cats: "Категорий",
+          stat_orig: "Оригинал",
+          stat_rating: "Рейтинг клиентов",
+          carousel_tag: "ХИТЫ ПРОДАЖ",
+          carousel_title: "Самые продаваемые товары",
+          cats_tag: "20 НАПРАВЛЕНИЙ",
+          cats_title: "Категории косметики",
+          all_categories: "Все",
+          catalog_tag: "КАТАЛОГ",
+          catalog_title: "Все косметические средства",
+          sort_featured: "Сортировка: Рекомендуемые",
+          sort_price_asc: "Цена: по возрастанию",
+          sort_price_desc: "Цена: по убыванию",
+          sort_rating: "По рейтингу",
+          tab_all: "Все",
+          tab_bestsellers: "Хиты продаж",
+          tab_new: "Новинки",
+          tab_sale: "Со скидкой",
+          add_to_cart: "В корзину",
+          details_btn: "Подробнее",
+          empty_title: "Товары не найдены",
+          empty_desc: "Попробуйте изменить запрос или сбросить фильтры.",
+          reset_filters: "Сбросить фильтры",
+          about_tag: "О НАС",
+          about_title: "Элегантность, качество и доверие",
+          about_p1: "BEAUTY STORE — современный бутик косметики, созданный подчеркнуть естественную красоту и заботу о коже каждого клиента.",
+          about_p2: "От базового ухода до подарочных наборов — мы собрали 20 категорий качественных косметических средств.",
+          delivery_title: "Быстрая доставка",
+          delivery_desc: "Доставка по Ташкенту за 2–4 часа, по Узбекистану — за 1–3 дня.",
+          privacy_title_short: "Конфиденциальность",
+          privacy_desc_short: "Ваши личные данные и заказы надёжно защищены политикой конфиденциальности.",
+          contact_tag: "КОНТАКТЫ",
+          contact_title: "Свяжитесь с нами",
+          addr_label: "Адрес",
+          phone_label: "Телефон",
+          email_label: "Электронная почта",
+          send_msg: "Отправить сообщение",
+          footer_nav: "Навигация",
+          footer_info: "Информация",
+          shipping_info: "Информация о доставке",
+          privacy_policy: "Политика конфиденциальности",
+          arch_note_btn: "Архитектура: index.html / style.css / script.js",
+          rights: "Все права защищены.",
+          slogan_footer: "Красота начинается с тебя!",
+          cart_title: "Корзина",
+          wishlist_title: "Избранное",
+          wishlist_sub: "Понравившиеся товары",
+          subtotal: "Промежуточный итог",
+          delivery_fee: "Доставка",
+          free_delivery: "Бесплатно",
+          total_price: "Итого",
+          checkout_btn: "Оформить заказ",
+          reg_title: "Регистрация",
+          reg_sub: "Эксклюзивные предложения и личный кабинет",
+          login_title: "Вход в аккаунт",
+          login_sub: "Войдите в свой профиль BEAUTY STORE",
+          label_fullname: "Имя и фамилия",
+          label_phone: "Номер телефона",
+          label_email: "Электронная почта",
+          label_password: "Пароль",
+          label_confirm: "Подтвердите пароль",
+          reg_submit: "Зарегистрироваться",
+          login_submit: "Войти (Login)",
+          switch_to_login: "Перейти к окну входа",
+          switch_to_register: "Вернуться к регистрации",
+          badge_sale: "СКИДКА",
+          badge_new: "NEW",
+          badge_hit: "ХИТ",
+          currency: "сум",
+          search_placeholder: "Поиск по названию товара...",
+        },
+        en: {
+          announcement: "✨ Express delivery in Tashkent • Up to 25% off curated seasonal beauty!",
+          nav_home: "Home",
+          nav_products: "Products",
+          nav_categories: "Categories",
+          nav_discounts: "Discounts",
+          nav_about: "About Us",
+          nav_contact: "Contact",
+          auth_btn: "Register / Login",
+          hero_badge: "HAUTE BEAUTÉ CURATED HOUSE",
+          hero_slogan: "Beauty starts from within!",
+          hero_desc: "Discover luxury foundations, radiance serums, signature fragrances, and pro makeup essentials across 20 beauty categories.",
+          cta_shop: "Shop Now",
+          cta_details: "Learn More",
+          stat_cats: "Categories",
+          stat_orig: "Authentic",
+          stat_rating: "Client Rating",
+          carousel_tag: "MOST LOVED",
+          carousel_title: "Bestselling Cosmetics",
+          cats_tag: "20 SPECIALIZED LINES",
+          cats_title: "Beauty Categories",
+          all_categories: "All",
+          catalog_tag: "CATALOG",
+          catalog_title: "All Cosmetics Products",
+          sort_featured: "Sort: Featured",
+          sort_price_asc: "Price: Low to High",
+          sort_price_desc: "Price: High to Low",
+          sort_rating: "Highest Rated",
+          tab_all: "All",
+          tab_bestsellers: "Bestsellers",
+          tab_new: "New Arrivals",
+          tab_sale: "On Sale",
+          add_to_cart: "Add to Cart",
+          details_btn: "Product Details",
+          empty_title: "No products found",
+          empty_desc: "Try a different keyword or reset your active filters.",
+          reset_filters: "Reset Filters",
+          about_tag: "ABOUT US",
+          about_title: "Where elegance meets modern skincare",
+          about_p1: "BEAUTY STORE is an editorial beauty destination celebrating self-expression, refined formulations, and everyday radiance.",
+          about_p2: "Explore 20 thoughtfully curated categories from daily serums and SPF to luxury gift sets and travel pouches.",
+          delivery_title: "Fast Delivery",
+          delivery_desc: "2–4 hour courier delivery in Tashkent and 1–3 days nationwide.",
+          privacy_title_short: "Privacy Protected",
+          privacy_desc_short: "Your personal details and order history remain strictly private.",
+          contact_tag: "GET IN TOUCH",
+          contact_title: "Contact BEAUTY STORE",
+          addr_label: "Address",
+          phone_label: "Phone",
+          email_label: "Email",
+          send_msg: "Send Message",
+          footer_nav: "Navigation",
+          footer_info: "Information",
+          shipping_info: "Shipping Information",
+          privacy_policy: "Privacy Policy",
+          arch_note_btn: "Architecture: index.html / style.css / script.js",
+          rights: "All rights reserved.",
+          slogan_footer: "Beauty starts from within!",
+          cart_title: "Shopping Cart",
+          wishlist_title: "Wishlist",
+          wishlist_sub: "Your saved beauty favorites",
+          subtotal: "Subtotal",
+          delivery_fee: "Delivery",
+          free_delivery: "Free",
+          total_price: "Total Price",
+          checkout_btn: "Place Order",
+          reg_title: "Create Account",
+          reg_sub: "Unlock member privileges and beauty rewards",
+          login_title: "Welcome Back",
+          login_sub: "Sign in to your BEAUTY STORE account",
+          label_fullname: "Full Name",
+          label_phone: "Phone Number",
+          label_email: "Email Address",
+          label_password: "Password",
+          label_confirm: "Confirm Password",
+          reg_submit: "Register",
+          login_submit: "Login",
+          switch_to_login: "Switch to Login",
+          switch_to_register: "Back to Registration",
+          badge_sale: "SALE",
+          badge_new: "NEW",
+          badge_hit: "HIT",
+          currency: "UZS",
+          search_placeholder: "Search by product name...",
+        },
+      };
+
+      // -----------------------------------------------------------------------
+      // 5. APPLICATION STATE
+      // -----------------------------------------------------------------------
+      const state = {
+        lang: localStorage.getItem("bs_lang") || "uz",
+        theme: localStorage.getItem("bs_theme") || "light",
+        searchQuery: "",
+        selectedCategory: "all",
+        collectionFilter: "all", // all | bestseller | new | sale
+        sortBy: "featured",
+        cart: JSON.parse(localStorage.getItem("bs_cart") || '[{"id":10,"qty":1},{"id":12,"qty":1}]'),
+        wishlist: JSON.parse(localStorage.getItem("bs_wishlist") || "[1,6,17]"),
+        heroIndex: 0,
+        heroTimer: null,
+        currentUser: JSON.parse(localStorage.getItem("bs_user") || "null"),
+      };
+
+      // -----------------------------------------------------------------------
+      // 6. HELPERS & FORMATTERS
+      // -----------------------------------------------------------------------
+      function formatPrice(amount) {
+        const formatted = Number(amount).toLocaleString("en-US").replace(/,/g, " ");
+        return `${formatted} ${I18N[state.lang].currency}`;
+      }
+
+      function getCategoryName(catId) {
+        const found = CATEGORIES.find((c) => c.id === catId);
+        return found ? found[state.lang] : catId;
+      }
+
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+
+        const colorClasses =
+          type === "error"
+            ? "border-rose-400/50 bg-rose-950/90 text-rose-100"
+            : type === "info"
+            ? "border-[var(--accent-lilac)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+            : "border-[var(--accent-gold)] bg-[var(--surface-elevated)] text-[var(--text-primary)]";
+
+        const toast = document.createElement("div");
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colorClasses}`;
+        toast.innerHTML = `
+          <span class="text-base">${type === "error" ? "⚠️" : "✦"}</span>
+          <span class="flex-1">${message}</span>
+        `;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(10px)";
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function saveState() {
+        localStorage.setItem("bs_cart", JSON.stringify(state.cart));
+        localStorage.setItem("bs_wishlist", JSON.stringify(state.wishlist));
+        localStorage.setItem("bs_lang", state.lang);
+        localStorage.setItem("bs_theme", state.theme);
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. THEME & LOCALIZATION RENDERING
+      // -----------------------------------------------------------------------
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const sunIcon = document.getElementById("sunIcon");
+        const moonIcon = document.getElementById("moonIcon");
+        if (state.theme === "dark") {
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+        } else {
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+        }
+        saveState();
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        const dict = I18N[state.lang];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.getElementById("announcementText").textContent = dict.announcement;
+        document.getElementById("preloaderSub").textContent = dict.hero_slogan;
+        document.getElementById("heroSlogan").textContent = dict.hero_slogan;
+        document.getElementById("heroDescription").textContent = dict.hero_desc;
+        document.getElementById("globalSearchInput").placeholder = dict.search_placeholder;
+        document.getElementById("catalogSearchInput").placeholder = dict.search_placeholder;
+
+        if (state.currentUser) {
+          document.getElementById("authBtnLabel").textContent = state.currentUser.fullname.split(" ")[0];
+        }
+
+        // Highlight active language buttons
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          const isActive = btn.getAttribute("data-lang") === state.lang;
+          btn.className = `lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition ${
+            isActive
+              ? "bg-[var(--accent-gold)] text-stone-950 shadow-sm"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          }`;
+        });
+
+        renderCategoryControls();
+        renderHeroSlides();
+        renderBestsellersCarousel();
+        renderProductsGrid();
+        renderCartDrawer();
+        renderWishlistDrawer();
+        saveState();
+      }
+
+      // -----------------------------------------------------------------------
+      // 8. HERO SLIDER LOGIC
+      // -----------------------------------------------------------------------
+      function renderHeroSlides() {
+        const wrapper = document.getElementById("heroSlidesWrapper");
+        const dotsContainer = document.getElementById("heroDots");
+        if (!wrapper || !dotsContainer) return;
+
+        wrapper.innerHTML = HERO_SLIDES.map((slide, idx) => {
+          const active = idx === state.heroIndex;
+          return `
+            <div class="hero-slide absolute inset-0 w-full h-full ${
+              active ? "opacity-100 scale-100 z-10" : "opacity-0 scale-105 z-0 pointer-events-none"
+            }">
+              <img
+                src="${slide.image}"
+                alt="${slide.title[state.lang]}"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null;this.src=FALLBACK_BEAUTY_IMAGE;"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute bottom-9 left-5 right-5 sm:left-7 sm:right-7 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2">
+                    ${slide.tag[state.lang]}
+                  </span>
+                  <h3 class="font-editorial text-xl sm:text-2xl font-bold leading-snug">
+                    ${slide.title[state.lang]}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onclick="window.openProductDetail(${slide.productId})"
+                  class="self-start sm:self-auto px-4 py-2 rounded-full bg-white text-stone-900 text-xs font-bold hover:bg-[#F8E8EC] transition shrink-0"
+                >
+                  ${I18N[state.lang].details_btn}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        dotsContainer.innerHTML = HERO_SLIDES.map((_, idx) => {
+          const active = idx === state.heroIndex;
+          return `
+            <button
+              type="button"
+              aria-label="Slide ${idx + 1}"
+              onclick="window.goToHeroSlide(${idx})"
+              class="h-2 rounded-full transition-all ${
+                active ? "w-7 bg-[var(--accent-gold-bright)]" : "w-2 bg-white/60 hover:bg-white"
+              }"
+            ></button>
+          `;
+        }).join("");
+      }
+
+      function goToHeroSlide(index) {
+        state.heroIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+        renderHeroSlides();
+        restartHeroAutoplay();
+      }
+
+      function restartHeroAutoplay() {
+        if (state.heroTimer) clearInterval(state.heroTimer);
+        state.heroTimer = setInterval(() => {
+          state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
+          renderHeroSlides();
+        }, 4800);
+      }
+
+      // -----------------------------------------------------------------------
+      // 9. CATEGORIES PILLS & SELECT FILTER
+      // -----------------------------------------------------------------------
+      function renderCategoryControls() {
+        const pillsEl = document.getElementById("categoryPillsContainer");
+        const selectEl = document.getElementById("categorySelectFilter");
+        const dict = I18N[state.lang];
+
+        if (pillsEl) {
+          const allPill = `
+            <button
+              type="button"
+              onclick="window.selectCategoryFilter('all')"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+                state.selectedCategory === "all"
+                  ? "btn-gold border-transparent"
+                  : "bg-[var(--surface-elevated)] border-[var(--border-subtle)] hover:border-[var(--accent-gold)]"
+              }"
+            >
+              ${dict.all_categories} (20)
+            </button>
+          `;
+
+          const catPills = CATEGORIES.map((cat) => {
+            const active = state.selectedCategory === cat.id;
+            return `
+              <button
+                type="button"
+                onclick="window.selectCategoryFilter('${cat.id}')"
+                class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition border ${
+                  active
+                    ? "btn-gold border-transparent font-semibold"
+                    : "bg-[var(--surface-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
+                }"
+              >
+                ${cat[state.lang]}
+              </button>
+            `;
+          }).join("");
+
+          pillsEl.innerHTML = allPill + catPills;
+        }
+
+        if (selectEl) {
+          const options = [
+            `<option value="all">${dict.all_categories} (${CATEGORIES.length})</option>`,
+            ...CATEGORIES.map(
+              (c) => `<option value="${c.id}" ${state.selectedCategory === c.id ? "selected" : ""}>${c[state.lang]}</option>`
+            ),
+          ];
+          selectEl.innerHTML = options.join("");
+        }
+      }
+
+      function selectCategoryFilter(catId) {
+        state.selectedCategory = catId;
+        renderCategoryControls();
+        renderProductsGrid();
+      }
+
+      function quickFilterTrigger(collectionType) {
+        state.collectionFilter = collectionType;
+        updateCollectionTabsUI();
+        renderProductsGrid();
+      }
+
+      function updateCollectionTabsUI() {
+        document.querySelectorAll(".collection-tab").forEach((tab) => {
+          const col = tab.getAttribute("data-collection");
+          if (col === state.collectionFilter) {
+            tab.className = "collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition btn-gold";
+          } else {
+            tab.className =
+              "collection-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]";
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 10. FILTERING, SORTING & PRODUCT CARD RENDERER
+      // -----------------------------------------------------------------------
+      function getFilteredSortedProducts() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        let list = PRODUCTS.filter((p) => {
+          const matchesCat = state.selectedCategory === "all" || p.categoryId === state.selectedCategory;
+          if (!matchesCat) return false;
+
+          if (state.collectionFilter === "bestseller" && !p.bestseller) return false;
+          if (state.collectionFilter === "new" && !p.isNew) return false;
+          if (state.collectionFilter === "sale" && !p.onSale) return false;
+
+          if (q) {
+            const nameMatch =
+              p.name.uz.toLowerCase().includes(q) ||
+              p.name.ru.toLowerCase().includes(q) ||
+              p.name.en.toLowerCase().includes(q);
+            const catMatch = getCategoryName(p.categoryId).toLowerCase().includes(q);
+            const descMatch = p.desc[state.lang].toLowerCase().includes(q);
+            return nameMatch || catMatch || descMatch;
+          }
+          return true;
+        });
+
+        const effectivePrice = (item) => (item.onSale ? item.discountPrice : item.price);
+
+        if (state.sortBy === "price-asc") {
+          list.sort((a, b) => effectivePrice(a) - effectivePrice(b));
+        } else if (state.sortBy === "price-desc") {
+          list.sort((a, b) => effectivePrice(b) - effectivePrice(a));
+        } else if (state.sortBy === "rating-desc") {
+          list.sort((a, b) => b.rating - a.rating);
+        }
+
+        return list;
+      }
+
+      function buildProductCardHTML(product, isCarouselItem = false) {
+        const dict = I18N[state.lang];
+        const isWished = state.wishlist.includes(product.id);
+        const hasDiscount = product.onSale && product.discountPrice < product.price;
+        const discountPercent = hasDiscount
+          ? Math.round(((product.price - product.discountPrice) / product.price) * 100)
+          : 0;
+
+        const badgeHTML = hasDiscount
+          ? `<span class="px-2.5 py-1 rounded-full bg-rose-500 text-white text-[10px] font-bold tracking-wider">-${discountPercent}% ${dict.badge_sale}</span>`
+          : product.isNew
+          ? `<span class="px-2.5 py-1 rounded-full bg-[var(--accent-lilac)] text-white text-[10px] font-bold tracking-wider">${dict.badge_new}</span>`
+          : product.bestseller
+          ? `<span class="px-2.5 py-1 rounded-full bg-[var(--accent-gold)] text-stone-950 text-[10px] font-bold tracking-wider">${dict.badge_hit}</span>`
+          : "";
+
+        const priceHTML = hasDiscount
+          ? `
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="font-bold text-base sm:text-lg text-[var(--accent-gold)]">${formatPrice(product.discountPrice)}</span>
+              <span class="text-xs line-through text-[var(--text-muted)]">${formatPrice(product.price)}</span>
+            </div>
+          `
+          : `
+            <div class="flex items-baseline gap-2">
+              <span class="font-bold text-base sm:text-lg">${formatPrice(product.price)}</span>
+            </div>
+          `;
+
+        const widthClass = isCarouselItem ? "min-w-[275px] sm:min-w-[300px] snap-start shrink-0" : "";
+
+        return `
+          <article class="luxury-card p-4 flex flex-col justify-between ${widthClass}">
+            <div>
+              <!-- Image Wrapper -->
+              <div class="relative rounded-2xl overflow-hidden bg-[var(--bg-secondary)] aspect-[4/3] mb-4">
+                <img
+                  src="${product.image}"
+                  alt="${product.name[state.lang]}"
+                  loading="lazy"
+                  onclick="window.openProductDetail(${product.id})"
+                  class="product-img w-full h-full object-cover cursor-pointer"
+                  onerror="this.onerror=null;this.src=FALLBACK_BEAUTY_IMAGE;"
+                />
+
+                <!-- Top Badges & Wishlist Heart -->
+                <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+                  <div>${badgeHTML}</div>
+                  <button
+                    type="button"
+                    onclick="window.toggleWishlist(${product.id})"
+                    aria-label="Wishlist"
+                    class="pointer-events-auto w-9 h-9 rounded-full bg-[var(--surface-elevated)]/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition"
+                  >
+                    <span class="text-base ${isWished ? "text-rose-500" : "text-[var(--text-muted)]"}">
+                      ${isWished ? "♥" : "♡"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Category & Rating -->
+              <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                <span class="text-[var(--accent-lilac)] truncate">${getCategoryName(product.categoryId)}</span>
+                <span class="text-amber-500 shrink-0">★ ${product.rating.toFixed(1)}</span>
+              </div>
+
+              <!-- Title -->
+              <h3
+                onclick="window.openProductDetail(${product.id})"
+                class="font-editorial text-lg font-bold leading-snug cursor-pointer hover:text-[var(--accent-gold)] transition line-clamp-1"
+              >
+                ${product.name[state.lang]}
+              </h3>
+
+              <!-- Short Description -->
+              <p class="text-xs text-[var(--text-secondary)] mt-1.5 line-clamp-2 leading-relaxed">
+                ${product.desc[state.lang]}
+              </p>
+            </div>
+
+            <!-- Price & Actions -->
+            <div class="pt-4 mt-4 border-t border-[var(--border-subtle)] space-y-2.5">
+              ${priceHTML}
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="window.addToCart(${product.id})"
+                  class="py-2.5 px-3 rounded-xl text-xs font-semibold btn-gold truncate"
+                >
+                  ${dict.add_to_cart}
+                </button>
+                <button
+                  type="button"
+                  onclick="window.openProductDetail(${product.id})"
+                  class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)] transition truncate"
+                >
+                  ${dict.details_btn}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderBestsellersCarousel() {
+        const track = document.getElementById("bestsellersCarousel");
+        if (!track) return;
+        const bestsellers = PRODUCTS.filter((p) => p.bestseller);
+        track.innerHTML = bestsellers.map((item) => buildProductCardHTML(item, true)).join("");
+      }
+
+      function renderProductsGrid() {
+        const grid = document.getElementById("productsGrid");
+        const emptyState = document.getElementById("emptyProductsState");
+        const counter = document.getElementById("resultsCounter");
+        if (!grid || !emptyState || !counter) return;
+
+        const filtered = getFilteredSortedProducts();
+        counter.textContent =
+          state.lang === "uz"
+            ? `${filtered.length} ta mahsulot ko‘rsatilmoqda`
+            : state.lang === "ru"
+            ? `Показано товаров: ${filtered.length}`
+            : `Showing ${filtered.length} products`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          emptyState.classList.remove("hidden");
+        } else {
+          emptyState.classList.add("hidden");
+          grid.innerHTML = filtered.map((item) => buildProductCardHTML(item, false)).join("");
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 11. CART & WISHLIST LOGIC
+      // -----------------------------------------------------------------------
+      function addToCart(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        const existing = state.cart.find((item) => item.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: productId, qty: 1 });
+        }
+
+        saveState();
+        renderCartDrawer();
+        updateBadges();
+
+        const msg =
+          state.lang === "uz"
+            ? `«${product.name.uz}» savatchaga qo‘shildi`
+            : state.lang === "ru"
+            ? `«${product.name.ru}» добавлен в корзину`
+            : `Added "${product.name.en}" to cart`;
+        showToast(msg, "success");
+      }
+
+      function updateCartQty(productId, delta) {
+        const target = state.cart.find((i) => i.id === productId);
+        if (!target) return;
+        target.qty += delta;
+        if (target.qty <= 0) {
+          state.cart = state.cart.filter((i) => i.id !== productId);
+        }
+        saveState();
+        renderCartDrawer();
+        updateBadges();
+      }
+
+      function removeFromCart(productId) {
+        state.cart = state.cart.filter((i) => i.id !== productId);
+        saveState();
+        renderCartDrawer();
+        updateBadges();
+      }
+
+      function toggleWishlist(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        const idx = state.wishlist.indexOf(productId);
+        if (idx >= 0) {
+          state.wishlist.splice(idx, 1);
+          showToast(
+            state.lang === "uz"
+              ? "Sevimlilardan olib tashlandi"
+              : state.lang === "ru"
+              ? "Удалено из избранного"
+              : "Removed from wishlist",
+            "info"
+          );
+        } else {
+          state.wishlist.push(productId);
+          showToast(
+            state.lang === "uz"
+              ? "Sevimlilar ro‘yxatiga qo‘shildi ♥"
+              : state.lang === "ru"
+              ? "Добавлено в избранное ♥"
+              : "Added to wishlist ♥",
+            "success"
+          );
+        }
+
+        saveState();
+        updateBadges();
+        renderWishlistDrawer();
+        renderBestsellersCarousel();
+        renderProductsGrid();
+      }
+
+      function updateBadges() {
+        const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("cartCountBadge").textContent = totalQty;
+        document.getElementById("wishlistCountBadge").textContent = state.wishlist.length;
+      }
+
+      function renderCartDrawer() {
+        const container = document.getElementById("cartItemsContainer");
+        const countLabel = document.getElementById("cartSubtitleCount");
+        const subtotalEl = document.getElementById("cartSubtotalDisplay");
+        const totalEl = document.getElementById("cartTotalDisplay");
+        const deliveryEl = document.getElementById("cartDeliveryDisplay");
+        const dict = I18N[state.lang];
+
+        const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        countLabel.textContent =
+          state.lang === "uz"
+            ? `${totalQty} ta mahsulot`
+            : state.lang === "ru"
+            ? `${totalQty} товаров`
+            : `${totalQty} items`;
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-14 space-y-2">
+              <p class="text-3xl">🛍️</p>
+              <p class="font-editorial text-lg font-semibold">${dict.cart_title}</p>
+              <p class="text-xs text-[var(--text-muted)]">
+                ${
+                  state.lang === "uz"
+                    ? "Savatchangiz hozircha bo‘sh."
+                    : state.lang === "ru"
+                    ? "Ваша корзина пока пуста."
+                    : "Your cart is currently empty."
+                }
+              </p>
+            </div>
+          `;
+          subtotalEl.textContent = formatPrice(0);
+          totalEl.textContent = formatPrice(0);
+          deliveryEl.textContent = dict.free_delivery;
+          return;
+        }
+
+        let subtotal = 0;
+        container.innerHTML = state.cart
+          .map((cartItem) => {
+            const prod = PRODUCTS.find((p) => p.id === cartItem.id);
+            if (!prod) return "";
+            const unitPrice = prod.onSale ? prod.discountPrice : prod.price;
+            subtotal += unitPrice * cartItem.qty;
+
+            return `
+              <div class="flex gap-3.5 p-3 rounded-2xl bg-[var(--bg-secondary)]/70 border border-[var(--border-subtle)]">
+                <img
+                  src="${prod.image}"
+                  alt="${prod.name[state.lang]}"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src=FALLBACK_BEAUTY_IMAGE;"
+                />
+              </div>
+                  <p class="text-[11px] text-[var(--text-muted)]">${prod.variant[state.lang]}</p>
+                  <div class="flex items-center justify-between mt-2.5">
+                    <div class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
+                      <button
+                        type="button"
+                        onclick="window.updateCartQty(${prod.id}, -1)"
+                        class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:text-[var(--accent-gold)]"
+                      >
+                        −
+                      </button>
+                      <span class="px-2.5 text-xs font-bold">${cartItem.qty}</span>
+                      <button
+                        type="button"
+                        onclick="window.updateCartQty(${prod.id}, 1)"
+                        class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:text-[var(--accent-gold)]"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-[var(--accent-gold)]">
+                      ${formatPrice(unitPrice * cartItem.qty)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const deliveryCost = subtotal >= 500000 ? 0 : 25000;
+        subtotalEl.textContent = formatPrice(subtotal);
+        deliveryEl.textContent = deliveryCost === 0 ? dict.free_delivery : formatPrice(deliveryCost);
+        totalEl.textContent = formatPrice(subtotal + deliveryCost);
+      }
+
+      function renderWishlistDrawer() {
+        const container = document.getElementById("wishlistItemsContainer");
+        if (!container) return;
+
+        if (state.wishlist.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-14 space-y-2">
+              <p class="text-3xl">♡</p>
+              <p class="font-editorial text-lg font-semibold">
+                ${
+                  state.lang === "uz"
+                    ? "Sevimlilar ro‘yxati bo‘sh"
+                    : state.lang === "ru"
+                    ? "Список избранного пуст"
+                    : "Your wishlist is empty"
+                }
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.wishlist
+          .map((id) => {
+            const prod = PRODUCTS.find((p) => p.id === id);
+            if (!prod) return "";
+            const priceVal = prod.onSale ? prod.discountPrice : prod.price;
+
+            return `
+              <div class="flex gap-3.5 p-3 rounded-2xl bg-[var(--bg-secondary)]/70 border border-[var(--border-subtle)] items-center">
+                <img
+                  src="${prod.image}"
+                  alt="${prod.name[state.lang]}"
+                  class="w-16 h-16 rounded-xl object-cover shrink-0"
+                />
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-editorial text-sm font-bold truncate">${prod.name[state.lang]}</h4>
+                  <p class="text-xs font-bold text-[var(--accent-gold)] mt-0.5">${formatPrice(priceVal)}</p>
+                  <div class="flex items-center gap-2 mt-2">
+                    <button
+                      type="button"
+                      onclick="window.addToCart(${prod.id})"
+                      class="px-3 py-1 rounded-full text-[11px] font-semibold btn-gold"
+                    >
+                      ${I18N[state.lang].add_to_cart}
+                    </button>
+                    <button
+                      type="button"
+                      onclick="window.toggleWishlist(${prod.id})"
+                      class="text-[11px] text-rose-500 hover:underline"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // -----------------------------------------------------------------------
+      // 12. PRODUCT DETAIL & CHECKOUT / INFO MODALS
+      // -----------------------------------------------------------------------
+      function openProductDetail(productId) {
+        const prod = PRODUCTS.find((p) => p.id === productId);
+        if (!prod) return;
+
+        const dict = I18N[state.lang];
+        const hasDiscount = prod.onSale && prod.discountPrice < prod.price;
+        const modal = document.getElementById("productDetailModal");
+        const content = document.getElementById("productDetailContent");
+
+        content.innerHTML = `
+          <div class="rounded-2xl overflow-hidden bg-[var(--bg-secondary)] aspect-square">
+            <img
+              src="${prod.image}"
+              alt="${prod.name[state.lang]}"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src=FALLBACK_BEAUTY_IMAGE;"
+            />
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--bg-lilac)] text-[var(--text-primary)]">
+                ${getCategoryName(prod.categoryId)}
+              </span>
+              <span class="text-sm font-bold text-amber-500">★ ${prod.rating.toFixed(1)} / 5.0</span>
+            </div>
+
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold leading-snug">
+              ${prod.name[state.lang]}
+            </h3>
+
+            <p class="text-xs font-semibold text-[var(--text-muted)]">
+              ${
+                state.lang === "uz"
+                  ? "Variant / Rang:"
+                  : state.lang === "ru"
+                  ? "Вариант / Оттенок:"
+                  : "Shade / Variant:"
+              }
+              <span class="text-[var(--text-primary)]">${prod.variant[state.lang]}</span>
+            </p>
+
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              ${prod.desc[state.lang]}
+            </p>
+
+            <div class="pt-2">
+              ${
+                hasDiscount
+                  ? `<div class="flex items-baseline gap-3">
+                       <span class="font-editorial text-2xl font-bold text-[var(--accent-gold)]">${formatPrice(prod.discountPrice)}</span>
+                       <span class="text-sm line-through text-[var(--text-muted)]">${formatPrice(prod.price)}</span>
+                     </div>`
+                  : `<span class="font-editorial text-2xl font-bold">${formatPrice(prod.price)}</span>`
+              }
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-3">
+              <button
+                type="button"
+                onclick="window.addToCart(${prod.id}); document.getElementById('productDetailModal').classList.add('hidden');"
+                class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold btn-gold"
+              >
+                ${dict.add_to_cart}
+              </button>
+              <button
+                type="button"
+                onclick="window.toggleWishlist(${prod.id}); window.openProductDetail(${prod.id});"
+                class="py-3 px-4 rounded-xl text-sm font-semibold border border-[var(--border-subtle)] hover:bg-[var(--bg-secondary)]"
+              >
+                ${state.wishlist.includes(prod.id) ? "♥" : "♡"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        modal.classList.remove("hidden");
+      }
+
+      function openInfoCheckoutModal(htmlContent) {
+        const modal = document.getElementById("infoCheckoutModal");
+        const body = document.getElementById("infoCheckoutContent");
+        body.innerHTML = htmlContent;
+        modal.classList.remove("hidden");
+      }
+
+      function handleCheckoutClick() {
+        if (state.cart.length === 0) {
+          showToast(
+            state.lang === "uz"
+              ? "Buyurtma berish uchun avval savatchaga mahsulot qo‘shing!"
+              : state.lang === "ru"
+              ? "Сначала добавьте товары в корзину!"
+              : "Please add items to your cart first!",
+            "error"
+          );
+          return;
+        }
+
+        document.getElementById("cartDrawerOverlay").classList.add("hidden");
+
+        const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          return sum + (p ? (p.onSale ? p.discountPrice : p.price) * item.qty : 0);
+        }, 0);
+        const delivery = subtotal >= 500000 ? 0 : 25000;
+
+        openInfoCheckoutModal(`
+          <div class="text-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-gold)]">BEAUTY STORE</span>
+            <h3 class="font-editorial text-2xl font-bold">
+              ${
+                state.lang === "uz"
+                  ? "Buyurtmani rasmiylashtirish"
+                  : state.lang === "ru"
+                  ? "Оформление заказа"
+                  : "Complete Your Order"
+              }
+            </h3>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[var(--bg-secondary)] space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-[var(--text-secondary)]">${I18N[state.lang].cart_title}:</span>
+              <span class="font-semibold">${totalItems}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--text-secondary)]">${I18N[state.lang].total_price}:</span>
+              <span class="font-bold text-[var(--accent-gold)]">${formatPrice(subtotal + delivery)}</span>
+            </div>
+          </div>
+
+          <form id="confirmOrderForm" class="space-y-3">
+            <input
+              id="orderCustomerName"
+              type="text"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm"
+              placeholder="${state.lang === "uz" ? "Ismingiz va familiyangiz" : state.lang === "ru" ? "Ваше имя и фамилия" : "Your Full Name"}"
+            />
+            <input
+              id="orderCustomerPhone"
+              type="tel"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm"
+              placeholder="+998 90 123 45 67"
+            />
+            <input
+              id="orderCustomerAddress"
+              type="text"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm"
+              placeholder="${state.lang === "uz" ? "Yetkazib berish manzili" : state.lang === "ru" ? "Адрес доставки" : "Delivery Address"}"
+            />
+            <button type="submit" class="w-full py-3 rounded-xl text-sm font-semibold btn-gold">
+              ${
+                state.lang === "uz"
+                  ? "Buyurtmani tasdiqlash"
+                  : state.lang === "ru"
+                  ? "Подтвердить заказ"
+                  : "Confirm Order"
+              }
+            </button>
+          </form>
+        `);
+
+        document.getElementById("confirmOrderForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById("orderCustomerName").value.trim();
+          const phoneVal = document.getElementById("orderCustomerPhone").value.trim();
+          const addrVal = document.getElementById("orderCustomerAddress").value.trim();
+
+          if (!nameVal || phoneVal.length < 7 || !addrVal) {
+            showToast(
+              state.lang === "uz"
+                ? "Iltimos, barcha maydonlarni to‘g‘ri to‘ldiring!"
+                : state.lang === "ru"
+                ? "Пожалуйста, заполните все поля корректно!"
+                : "Please fill out all order fields properly!",
+              "error"
+            );
+            return;
+          }
+
+          const orderCode = "BS-" + Math.floor(100000 + Math.random() * 900000);
+          state.cart = [];
+          saveState();
+          renderCartDrawer();
+          updateBadges();
+
+          document.getElementById("infoCheckoutContent").innerHTML = `
+            <div class="text-center py-6 space-y-3">
+              <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl mx-auto">✓</div>
+              <h3 class="font-editorial text-2xl font-bold">
+                ${
+                  state.lang === "uz"
+                    ? "Buyurtmangiz qabul qilindi!"
+                    : state.lang === "ru"
+                    ? "Заказ успешно оформлен!"
+                    : "Order Confirmed!"
+                }
+              </h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+                ${
+                  state.lang === "uz"
+                    ? `Buyurtma raqami: <strong>${orderCode}</strong>. Operatorimiz tez orada bog‘lanadi.`
+                    : state.lang === "ru"
+                    ? `Номер заказа: <strong>${orderCode}</strong>. Наш менеджер свяжется с вами в ближайшее время.`
+                    : `Order ID: <strong>${orderCode}</strong>. Our beauty concierge will reach out shortly.`
+                }
+              </p>
+              <button
+                type="button"
+                onclick="document.getElementById('infoCheckoutModal').classList.add('hidden')"
+                class="mt-2 px-6 py-2.5 rounded-xl text-xs font-semibold btn-gold"
+              >
+                OK
+              </button>
+            </div>
+          `;
+
+          showToast(
+            state.lang === "uz"
+              ? `Buyurtma #${orderCode} rasmiylashtirildi!`
+              : state.lang === "ru"
+              ? `Заказ #${orderCode} оформлен!`
+              : `Order #${orderCode} placed!`,
+            "success"
+          );
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 13. REGISTRATION & LOGIN VALIDATION LOGIC
+      // -----------------------------------------------------------------------
+      function setFieldError(elId, message) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (message) {
+          el.textContent = message;
+          el.classList.remove("hidden");
+        } else {
+          el.textContent = "";
+          el.classList.add("hidden");
+        }
+      }
+
+      function switchAuthMode(mode) {
+        const regForm = document.getElementById("registerForm");
+        const loginForm = document.getElementById("loginForm");
+        const title = document.getElementById("authModalTitle");
+        const sub = document.getElementById("authModalSubtitle");
+        const dict = I18N[state.lang];
+
+        document.getElementById("regSuccessBanner").classList.add("hidden");
+        document.getElementById("loginSuccessBanner").classList.add("hidden");
+
+        if (mode === "login") {
+          regForm.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+          title.textContent = dict.login_title;
+          sub.textContent = dict.login_sub;
+        } else {
+          loginForm.classList.add("hidden");
+          regForm.classList.remove("hidden");
+          title.textContent = dict.reg_title;
+          sub.textContent = dict.reg_sub;
+        }
+      }
+
+      function bindRegistrationAndLogin() {
+        const regForm = document.getElementById("registerForm");
+        const loginForm = document.getElementById("loginForm");
+
+        document.getElementById("switchToLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+        document.getElementById("switchToRegisterBtn").addEventListener("click", () => switchAuthMode("register"));
+
+        regForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fullname = document.getElementById("regFullname").value.trim();
+          const phone = document.getElementById("regPhone").value.trim();
+          const email = document.getElementById("regEmail").value.trim();
+          const password = document.getElementById("regPassword").value;
+          const confirm = document.getElementById("regConfirmPassword").value;
+
+          let valid = true;
+
+          if (fullname.length < 3) {
+            setFieldError("errFullname", "Ism va familiyani to‘liq kiriting (kamida 3 ta harf).");
+            valid = false;
+          } else {
+            setFieldError("errFullname", "");
+          }
+
+          const phoneDigits = phone.replace(/\D/g, "");
+          if (phoneDigits.length < 9) {
+            setFieldError("errPhone", "To‘g‘ri telefon raqamini kiriting.");
+            valid = false;
+          } else {
+            setFieldError("errPhone", "");
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            setFieldError("errEmail", "Yaroqli elektron pochta manzilini kiriting.");
+            valid = false;
+          } else {
+            setFieldError("errEmail", "");
+          }
+
+          if (password.length < 6) {
+            setFieldError("errPassword", "Parol kamida 6 ta belgidan iborat bo‘lishi kerak.");
+            valid = false;
+          } else {
+            setFieldError("errPassword", "");
+          }
+
+          if (confirm !== password || !confirm) {
+            setFieldError("errConfirmPassword", "Parollar bir-biriga mos kelmadi!");
+            valid = false;
+          } else {
+            setFieldError("errConfirmPassword", "");
+          }
+
+          if (!valid) {
+            showToast("Iltimos, formadagi xatoliklarni tekshiring.", "error");
+            return;
+          }
+
+          state.currentUser = { fullname, phone, email };
+          localStorage.setItem("bs_user", JSON.stringify(state.currentUser));
+          document.getElementById("authBtnLabel").textContent = fullname.split(" ")[0];
+
+          const banner = document.getElementById("regSuccessBanner");
+          banner.textContent = `Tabriklaymiz, ${fullname}! Siz BEAUTY STORE’da muvaffaqiyatli ro‘yxatdan o‘tdingiz.`;
+          banner.classList.remove("hidden");
+
+          showToast("Muvaffaqiyatli ro‘yxatdan o‘tdingiz!", "success");
+          regForm.reset();
+        });
+
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value;
+
+          let valid = true;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setFieldError("errLoginEmail", "Elektron pochtani to‘g‘ri kiriting.");
+            valid = false;
+          } else {
+            setFieldError("errLoginEmail", "");
+          }
+
+          if (password.length < 6) {
+            setFieldError("errLoginPassword", "Parol kamida 6 ta belgi bo‘lishi kerak.");
+            valid = false;
+          } else {
+            setFieldError("errLoginPassword", "");
+          }
+
+          if (!valid) return;
+
+          const firstName = email.split("@")[0];
+          state.currentUser = { fullname: firstName, email };
+          localStorage.setItem("bs_user", JSON.stringify(state.currentUser));
+          document.getElementById("authBtnLabel").textContent = firstName;
+
+          const banner = document.getElementById("loginSuccessBanner");
+          banner.textContent = `Xush kelibsiz, ${email}! Tizimga muvaffaqiyatli kirdingiz.`;
+          banner.classList.remove("hidden");
+          showToast("Tizimga muvaffaqiyatli kirdingiz!", "success");
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 14. EVENT LISTENERS & INITIALIZATION
+      // -----------------------------------------------------------------------
+      function bindEvents() {
+        // Theme toggle
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          state.theme = state.theme === "light" ? "dark" : "light";
+          applyTheme();
+          showToast(
+            state.theme === "dark" ? "Dark Mode yoqildi" : "Light Mode yoqildi",
+            "info"
+          );
+        });
+
+        // Language switchers
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.lang = btn.getAttribute("data-lang");
+            applyLanguage();
+          });
+        });
+
+        // Mobile menu drawer
+        const mobileDrawer = document.getElementById("mobileMenuDrawer");
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+          mobileDrawer.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => mobileDrawer.classList.add("hidden"));
+        });
+
+        // Search toggle & live search synchronization
+        const searchBar = document.getElementById("searchBarContainer");
+        const globalSearch = document.getElementById("globalSearchInput");
+        const catalogSearch = document.getElementById("catalogSearchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+        document.getElementById("searchToggleBtn").addEventListener("click", () => {
+          searchBar.classList.toggle("hidden");
+          if (!searchBar.classList.contains("hidden")) {
+            globalSearch.focus();
+          }
+        });
+
+        document.getElementById("closeSearchBarBtn").addEventListener("click", () => {
+          searchBar.classList.add("hidden");
+        });
+
+        function syncSearch(val) {
+          state.searchQuery = val;
+          globalSearch.value = val;
+          catalogSearch.value = val;
+          clearSearchBtn.classList.toggle("hidden", val.length === 0);
+          renderProductsGrid();
+        }
+
+        globalSearch.addEventListener("input", (e) => syncSearch(e.target.value));
+        catalogSearch.addEventListener("input", (e) => syncSearch(e.target.value));
+        clearSearchBtn.addEventListener("click", () => syncSearch(""));
+
+        // Category select & Sort select
+        document.getElementById("categorySelectFilter").addEventListener("change", (e) => {
+          selectCategoryFilter(e.target.value);
+        });
+
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+          state.sortBy = e.target.value;
+          renderProductsGrid();
+        });
+
+        // Collection tabs
+        document.querySelectorAll(".collection-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            state.collectionFilter = tab.getAttribute("data-collection");
+            updateCollectionTabsUI();
+            renderProductsGrid();
+          });
+        });
+
+        // Reset filters
+        document.getElementById("resetAllFiltersBtn").addEventListener("click", () => {
+          state.searchQuery = "";
+          state.selectedCategory = "all";
+          state.collectionFilter = "all";
+          state.sortBy = "featured";
+          globalSearch.value = "";
+          catalogSearch.value = "";
+          document.getElementById("sortSelect").value = "featured";
+          clearSearchBtn.classList.add("hidden");
+          updateCollectionTabsUI();
+          renderCategoryControls();
+          renderProductsGrid();
+        });
+
+        // Hero Slider buttons
+        document.getElementById("heroPrevBtn").addEventListener("click", () => goToHeroSlide(state.heroIndex - 1));
+        document.getElementById("heroNextBtn").addEventListener("click", () => goToHeroSlide(state.heroIndex + 1));
+        document.getElementById("heroDetailsBtn").addEventListener("click", () => {
+          const activeSlide = HERO_SLIDES[state.heroIndex];
+          openProductDetail(activeSlide.productId);
+        });
+
+        // Bestsellers Carousel buttons
+        const carouselTrack = document.getElementById("bestsellersCarousel");
+        document.getElementById("carouselPrevBtn").addEventListener("click", () => {
+          carouselTrack.scrollBy({ left: -340, behavior: "smooth" });
+        });
+        document.getElementById("carouselNextBtn").addEventListener("click", () => {
+          carouselTrack.scrollBy({ left: 340, behavior: "smooth" });
+        });
+
+        // Cart & Wishlist Drawers
+        const cartOverlay = document.getElementById("cartDrawerOverlay");
+        const wishlistOverlay = document.getElementById("wishlistDrawerOverlay");
+
+        document.getElementById("cartDrawerBtn").addEventListener("click", () => {
+          renderCartDrawer();
+          cartOverlay.classList.remove("hidden");
+        });
+        document.getElementById("closeCartDrawerBtn").addEventListener("click", () => {
+          cartOverlay.classList.add("hidden");
+        });
+        cartOverlay.addEventListener("click", (e) => {
+          if (e.target === cartOverlay) cartOverlay.classList.add("hidden");
+        });
+
+        document.getElementById("wishlistDrawerBtn").addEventListener("click", () => {
+          renderWishlistDrawer();
+          wishlistOverlay.classList.remove("hidden");
+        });
+        document.getElementById("closeWishlistDrawerBtn").addEventListener("click", () => {
+          wishlistOverlay.classList.add("hidden");
+        });
+        wishlistOverlay.addEventListener("click", (e) => {
+          if (e.target === wishlistOverlay) wishlistOverlay.classList.add("hidden");
+        });
+
+        document.getElementById("checkoutBtn").addEventListener("click", handleCheckoutClick);
+
+        // Auth Modal
+        const authModal = document.getElementById("authModal");
+        document.getElementById("authModalBtn").addEventListener("click", () => {
+          switchAuthMode("register");
+          authModal.classList.remove("hidden");
+        });
+        document.getElementById("mobileAuthBtn").addEventListener("click", () => {
+          mobileDrawer.classList.add("hidden");
+          switchAuthMode("register");
+          authModal.classList.remove("hidden");
+        });
+        document.getElementById("closeAuthModal").addEventListener("click", () => {
+          authModal.classList.add("hidden");
+        });
+        authModal.addEventListener("click", (e) => {
+          if (e.target === authModal) authModal.classList.add("hidden");
+        });
+
+        // Product Detail Modal close
+        const detailModal = document.getElementById("productDetailModal");
+        document.getElementById("closeProductDetailModal").addEventListener("click", () => {
+          detailModal.classList.add("hidden");
+        });
+        detailModal.addEventListener("click", (e) => {
+          if (e.target === detailModal) detailModal.classList.add("hidden");
+        });
+
+        // Info / Checkout Modal close
+        const infoModal = document.getElementById("infoCheckoutModal");
+        document.getElementById("closeInfoCheckoutModal").addEventListener("click", () => {
+          infoModal.classList.add("hidden");
+        });
+        infoModal.addEventListener("click", (e) => {
+          if (e.target === infoModal) infoModal.classList.add("hidden");
+        });
+
+        // Footer Info Modals
+        document.getElementById("openShippingInfoBtn").addEventListener("click", () => {
+          openInfoCheckoutModal(`
+            <h3 class="font-editorial text-2xl font-bold">${I18N[state.lang].shipping_info}</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              500 000 so‘mdan yuqori buyurtmalar uchun yetkazib berish BEPUL. Toshkent shahri bo‘ylab kuryer orqali 2–4 soat ichida, viloyatlarga esa 1–3 ish kunida yetkazib beriladi.
+            </p>
+          `);
+        });
+
+        document.getElementById("openPrivacyInfoBtn").addEventListener("click", () => {
+          openInfoCheckoutModal(`
+            <h3 class="font-editorial text-2xl font-bold">${I18N[state.lang].privacy_policy}</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              BEAUTY STORE mijozlarning ism-familiyasi, telefon raqami, elektron pochtasi va manzilini faqat buyurtmalarni yetkazib berish hamda xizmat sifatini oshirish maqsadida xavfsiz saqlaydi.
+            </p>
+          `);
+        });
+
+        document.getElementById("openArchitectureNoteBtn").addEventListener("click", () => {
+          openInfoCheckoutModal(`
+            <h3 class="font-editorial text-2xl font-bold">Modular Code Structure</h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              This interactive single-page preview separates the application into clear logical layers:
+              <strong>index.html</strong> (semantic layout & modals), <strong>style.css</strong> (theme variables, luxury cards, animations), and <strong>script.js</strong> (20 categories, 22 products, UZ/RU/EN localization, cart, wishlist & form validation).
+            </p>
+          `);
+        });
+
+        // Quick Contact Form
+        document.getElementById("contactQuickForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const n = document.getElementById("contactNameInput").value.trim();
+          const m = document.getElementById("contactMessageInput").value.trim();
+          if (!n || !m) {
+            showToast("Iltimos, ismingiz va xabaringizni kiriting.", "error");
+            return;
+          }
+          e.target.reset();
+          showToast("Xabaringiz yuborildi! Tez orada javob beramiz.", "success");
+        });
+
+        // Escape key closes open modals/drawers
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            authModal.classList.add("hidden");
+            detailModal.classList.add("hidden");
+            infoModal.classList.add("hidden");
+            cartOverlay.classList.add("hidden");
+            wishlistOverlay.classList.add("hidden");
+            searchBar.classList.add("hidden");
+          }
+        });
+
+        bindRegistrationAndLogin();
+      }
+
+      // Expose required handlers to inline event attributes
+      window.selectCategoryFilter = selectCategoryFilter;
+      window.quickFilterTrigger = quickFilterTrigger;
+      window.addToCart = addToCart;
+      window.updateCartQty = updateCartQty;
+      window.removeFromCart = removeFromCart;
+      window.toggleWishlist = toggleWishlist;
+      window.openProductDetail = openProductDetail;
+      window.goToHeroSlide = goToHeroSlide;
+
+      // Boot application
+      window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+        applyTheme();
+        updateCollectionTabsUI();
+        applyLanguage();
+        updateBadges();
+        bindEvents();
+        restartHeroAutoplay();
+
+        setTimeout(() => {
+          const loader = document.getElementById("preloader");
+          if (loader) loader.classList.add("hidden-loader");
+        }, 550);
+      });
+    })();
+  </script>
+</body>
+</html>
